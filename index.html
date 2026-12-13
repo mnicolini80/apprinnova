@@ -11,17 +11,18 @@
 <meta name="apple-mobile-web-app-title" content="Rinnova">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#10223a">
+<meta name="color-scheme" content="only light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234fb3e8'/%3E%3Cpath d='M9 41c0-3 2-5 5-5h9l6-9c1-2 3-2 5-1l4 3c2 1 3 3 5 4l9 4c4 2 6 4 6 7v2H9z' fill='%23fff'/%3E%3Crect x='9' y='44' width='49' height='6' rx='3' fill='%2310223a'/%3E%3Cpath d='M47 6l2.2 5.8L55 14l-5.8 2.2L47 22l-2.2-5.8L39 14l5.8-2.2z' fill='%23ff7a1a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:only light;
 --sky:#4fb3e8;--sky2:light-dark(#e6f4fc,#12314a);--ink:light-dark(#10223a,#e8f0f7);--mut:light-dark(#5b6b7e,#93a6ba);
 --bg:light-dark(#ffffff,#0b1726);--card:light-dark(#ffffff,#102036);--soft:light-dark(#f4f8fb,#0f1e33);--line:light-dark(#e1e9f0,#203550);
 --side:light-dark(#10223a,#060f1c);--org:#ff7a1a;--org2:light-dark(#fff0e4,#3a2410);--ok:#1f9d6b;--red:#e0473a;
 --r:16px;--sh:0 1px 2px rgb(16 34 58/.06),0 8px 24px rgb(16 34 58/.07)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-theme]{color-scheme:only light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.f{font-family:Outfit,Inter,sans-serif;letter-spacing:-.01em;margin:0}
