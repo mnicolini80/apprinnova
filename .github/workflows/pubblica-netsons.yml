@@ -1,0 +1,37 @@
+name: Pubblica su Netsons
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: pubblica-netsons
+  cancel-in-progress: false
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Controllo sintassi PHP
+        run: php -l api.php
+
+      - name: Invio file via FTP sicuro (FTPS)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          server-dir: ${{ secrets.FTP_CARTELLA }}
+          # sul server non tocca mai config.php né le foto
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            config.php
+            dati/foto/**
+            LEGGIMI.md

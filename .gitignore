@@ -1,0 +1,5 @@
+# dati locali e credenziali: mai su GitHub
+config.php
+dati/foto/*
+!dati/foto/.keep
+.DS_Store

@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rinnova · Gestione lavorazioni</title>
+<link rel="apple-touch-icon" href="icone/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rinnova">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#10223a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234fb3e8'/%3E%3Cpath d='M9 41c0-3 2-5 5-5h9l6-9c1-2 3-2 5-1l4 3c2 1 3 3 5 4l9 4c4 2 6 4 6 7v2H9z' fill='%23fff'/%3E%3Crect x='9' y='44' width='49' height='6' rx='3' fill='%2310223a'/%3E%3Cpath d='M47 6l2.2 5.8L55 14l-5.8 2.2L47 22l-2.2-5.8L39 14l5.8-2.2z' fill='%23ff7a1a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--sky:#4fb3e8;--sky2:light-dark(#e6f4fc,#12314a);--ink:light-dark(#10223a,#e8f0f7);--mut:light-dark(#5b6b7e,#93a6ba);
+--bg:light-dark(#ffffff,#0b1726);--card:light-dark(#ffffff,#102036);--soft:light-dark(#f4f8fb,#0f1e33);--line:light-dark(#e1e9f0,#203550);
+--side:light-dark(#10223a,#060f1c);--org:#ff7a1a;--org2:light-dark(#fff0e4,#3a2410);--ok:#1f9d6b;--red:#e0473a;
+--r:16px;--sh:0 1px 2px rgb(16 34 58/.06),0 8px 24px rgb(16 34 58/.07)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.f{font-family:Outfit,Inter,sans-serif;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.05;font-weight:700}
+h2{font-size:22px;font-weight:600}h3{font-size:18px;font-weight:600}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);min-height:46px}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgb(79 179 232/.25)}
+label{display:grid;gap:5px;font-size:14px;font-weight:500;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--sky)}
+.btn:focus-visible,a:focus-visible,.chip:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.btn.pri{background:var(--org);border-color:var(--org);color:#fff}
+.btn.pri:hover{filter:brightness(1.06)}
+.btn.ink{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;border-color:transparent}
+.btn.dan{color:var(--red)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn svg,.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* shell */
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.side{background:var(--side);color:#dce8f3;padding:22px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 22px}
+.brand b{font:700 22px/1 Outfit,sans-serif;color:#fff;display:block}.brand small{font-size:12.5px;color:#8fa6bd}
+.logo{width:44px;height:44px;flex:none}
+.nav{display:grid;gap:4px}
+.nav a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;text-decoration:none;font-weight:500;color:#c3d3e2}
+.nav a:hover{background:rgb(255 255 255/.06)}
+.nav a.on{background:var(--sky);color:#0b1d30}
+.nav .cnt{margin-left:auto;font-size:12.5px;background:rgb(255 255 255/.12);padding:1px 8px;border-radius:99px}
+.nav a.on .cnt{background:rgb(16 34 58/.15)}.nav .cnt:empty{display:none}
+.side .new{margin:14px 0 6px}
+.side .foot{margin-top:auto;font-size:12.5px;color:#7d93aa;padding:8px}
+main{padding:0 0 80px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,36px)}
+.mtop{display:none}
+.bnav{display:none}
+@media(max-width:860px){
+ .app{grid-template-columns:1fr}.side{display:none}
+ .mtop{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--side);color:#fff;position:sticky;top:0;z-index:20}
+ .mtop b{font:700 20px Outfit,sans-serif}.mtop .logo{width:34px;height:34px}.mtop a{margin-left:auto;color:#c3d3e2;padding:8px}
+ .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;background:var(--side);z-index:20;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .bnav a{display:grid;justify-items:center;gap:2px;font-size:11.5px;color:#a9bccf;text-decoration:none;padding:6px 0;border-radius:10px;min-height:48px}
+ .bnav.nav a.on{color:var(--sky);background:none}
+ .bnav a.plus span{background:var(--org);color:#fff;border-radius:14px;width:46px;height:34px;display:grid;place-items:center}
+ main{padding-bottom:110px}
+}
+/* page header */
+.ph{display:flex;flex-wrap:wrap;align-items:end;gap:14px;justify-content:space-between;padding:34px 0 22px}
+.ph p{margin:6px 0 0;color:var(--mut)}
+.band{background:var(--sky);color:#10223a;padding:38px 0 34px}
+.band p{color:#17344f;margin:8px 0 0;font-size:17px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.fig{background:rgb(255 255 255/.55);border-radius:var(--r);padding:16px 18px}
+.fig b{display:block;font:700 clamp(28px,3.4vw,40px)/1 Outfit,sans-serif}
+.fig span{font-size:14px;color:#1f3f5c}
+.fig.hot{background:#10223a;color:#fff}.fig.hot span{color:#b9cde0}.fig.hot b{color:var(--org)}
+@media(max-width:700px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qs{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.qs .in{flex:1 1 260px;position:relative}
+.qs input{background:#fff;color:#10223a;border-color:transparent;padding-left:44px;min-height:52px}
+.qs .in svg{position:absolute;left:14px;top:16px;color:#5b6b7e}
+.qs .btn{min-height:52px}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;margin-top:30px}
+@media(max-width:1000px){.cols{grid-template-columns:1fr}}
+.sec h2{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sec h2 .n{font-size:14px;background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:1px 10px;color:var(--mut)}
+/* rows */
+.list{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--card);cursor:pointer;text-align:left;width:100%}
+.row:hover{border-color:var(--sky);box-shadow:var(--sh)}
+.row .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .s{font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.row .s .ic{width:16px;height:16px}
+.row .r{display:grid;justify-items:end;gap:6px}
+.row .r b{font-family:Outfit,sans-serif}
+@media(max-width:560px){.row{grid-template-columns:auto minmax(0,1fr)}.row .r{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}}
+/* tag */
+.tag{position:relative;display:inline-grid;place-items:center;min-width:86px;padding:8px 12px 8px 22px;background:var(--org2);border:1.5px dashed var(--org);border-radius:6px 12px 12px 6px;font:700 19px/1 Outfit,sans-serif;font-variant-numeric:tabular-nums;color:light-dark(#a3410a,#ffb27a);letter-spacing:.02em}
+.tag::before{content:"";position:absolute;left:8px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--bg);border:1.5px solid var(--org)}
+.tag.big{font-size:clamp(56px,12vw,92px);padding:22px 36px 22px 70px;border-width:3px;border-radius:12px 28px 28px 12px}
+.tag.big::before{left:24px;width:22px;height:22px;margin-top:-11px;border-width:3px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.st-lav{background:var(--sky2);color:light-dark(#11629a,#8fd0f5)}
+.st-pro{background:var(--org2);color:light-dark(#b2470c,#ffb27a)}
+.st-con{background:var(--soft);color:var(--mut)}
+.empty{padding:28px;border:1.5px dashed var(--line);border-radius:var(--r);color:var(--mut);text-align:center}
+.grp{border:1.5px solid var(--line);border-radius:var(--r);padding:12px;display:grid;gap:10px;background:var(--soft)}
+.grp header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:2px 4px}
+.grp header b{font-family:Outfit,sans-serif;font-size:17px}
+/* filters */
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.bar .grow{flex:1 1 280px;position:relative}
+.bar .grow input{padding-left:44px}
+.bar .grow svg{position:absolute;left:14px;top:13px;color:var(--mut)}
+.bar select{width:auto;flex:0 1 220px}
+.seg{display:inline-flex;background:var(--soft);border:1.5px solid var(--line);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:8px 13px;border-radius:9px;font-weight:600;font-size:14.5px;cursor:pointer;color:var(--mut);min-height:38px}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.meta{color:var(--mut);font-size:14px;margin:-6px 0 12px}
+/* cards grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.lcard{border:1.5px solid var(--line);border-radius:var(--r);padding:18px;background:var(--card);cursor:pointer;display:grid;gap:12px;text-align:left;width:100%}
+.lcard:hover{border-color:var(--sky);box-shadow:var(--sh)}
+.lcard h3{display:flex;gap:10px;align-items:center}
+.lcard .av{width:42px;height:42px;border-radius:12px;background:var(--sky2);color:light-dark(#11629a,#8fd0f5);display:grid;place-items:center;font:700 18px Outfit,sans-serif;flex:none}
+.lcard .ct{font-size:14px;color:var(--mut)}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stats span{font-size:13.5px;background:var(--soft);border-radius:10px;padding:5px 10px}
+.stats b{font-family:Outfit,sans-serif}
+.badge{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:8px;background:var(--org2);color:light-dark(#a3410a,#ffb27a)}
+.badge.def{background:var(--sky2);color:light-dark(#11629a,#8fd0f5)}
+/* forms */
+.form{display:grid;gap:18px;align-content:start}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:640px){.g2,.g3{grid-template-columns:1fr}}
+.panel{border:1.5px solid var(--line);border-radius:20px;padding:clamp(16px,2.4vw,26px);background:var(--card);display:grid;gap:16px}
+.panel>h3{display:flex;align-items:center;gap:10px}
+.panel>h3 .k{width:28px;height:28px;border-radius:9px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:8px 13px;cursor:pointer;font-weight:500;font-size:15px;min-height:44px}
+.chip:hover{border-color:var(--sky)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip small{color:var(--mut);font-weight:600}.chip.on small{color:var(--org)}
+.chip .ic{width:22px;height:22px}
+.vcat{font-size:13px;font-weight:600;color:var(--mut);margin:6px 0 -2px}
+.lines{display:grid;gap:8px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) 120px 44px;gap:8px;align-items:center}
+.line input{min-height:44px}
+.tot{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:14px;background:var(--soft);font-weight:600}
+.tot b{font:700 26px Outfit,sans-serif}
+.iconbtn{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--mut)}
+.iconbtn:hover{color:var(--red);border-color:var(--red)}
+/* photos */
+.ph2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:700px){.ph2{grid-template-columns:1fr}}
+.pbox{border-radius:18px;padding:14px;display:grid;gap:12px;align-content:start}
+.pbox.pre{background:var(--soft);border:1.5px solid var(--line)}
+.pbox.post{background:var(--sky2);border:1.5px solid light-dark(#bfe2f6,#1d4767)}
+.pbox header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pbox header b{font:600 17px Outfit,sans-serif}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.thumb{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.thumb button{position:absolute;top:5px;right:5px;width:30px;height:30px;border-radius:9px;border:0;background:rgb(16 34 58/.75);color:#fff;cursor:pointer;display:grid;place-items:center}
+.thumb button .ic{width:16px;height:16px}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--mut);cursor:pointer;display:grid;gap:4px;justify-items:center;font-size:14.5px}
+.pbox.post .drop{border-color:light-dark(#9fd3f0,#2a5d84)}
+.drop:hover,.drop.over{border-color:var(--org);color:var(--ink)}
+.drop .ic{width:26px;height:26px}
+.up{font-size:13.5px;color:var(--mut)}
+/* modal */
+.ov{position:fixed;inset:0;background:rgb(6 15 28/.55);backdrop-filter:blur(3px);z-index:50;display:grid;place-items:start center;overflow:auto;padding:4vh 12px}
+.ov[hidden]{display:none}
+.mod{background:var(--bg);border-radius:24px;width:min(1040px,100%);box-shadow:0 30px 80px rgb(0 0 0/.35);overflow:hidden}
+.mod.sm{width:min(520px,100%)}
+.mhead{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:20px clamp(16px,3vw,28px);border-bottom:1.5px solid var(--line);background:var(--soft)}
+.mhead .x{margin-left:auto}
+.mbody{padding:clamp(16px,3vw,28px);display:grid;gap:20px}
+.mfoot{display:flex;flex-wrap:wrap;gap:10px;padding:16px clamp(16px,3vw,28px);border-top:1.5px solid var(--line);background:var(--soft)}
+.mfoot .sp{flex:1}
+.dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+@media(max-width:900px){.dg{grid-template-columns:1fr}}
+.kv{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14.5px;color:var(--mut)}
+.kv b{color:var(--ink);font-weight:600}
+.lb{position:fixed;inset:0;background:rgb(3 8 15/.92);z-index:70;display:grid;place-items:center}
+.lb[hidden]{display:none}
+.lb img{max-width:94vw;max-height:84vh;border-radius:10px}
+.lb .nav2{position:absolute;inset:auto 0 18px 0;display:flex;justify-content:center;gap:10px;color:#fff;align-items:center}
+.lb .btn{background:rgb(255 255 255/.12);color:#fff;border-color:transparent}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:90;font-weight:500;box-shadow:var(--sh);max-width:92vw}
+.toast[hidden]{display:none}.toast.err{background:var(--red);color:#fff}
+@media(max-width:860px){.toast{bottom:96px}}
+.note{background:var(--org2);border-radius:12px;padding:10px 14px;font-size:14.5px;margin-top:14px}
+/* listini */
+.lsl{display:grid;grid-template-columns:300px minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:900px){.lsl{grid-template-columns:1fr}}
+.lsi{display:grid;gap:4px;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;text-align:left;width:100%}
+.lsi.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.lsi b{font-family:Outfit,sans-serif;font-size:17px}
+.lsi span{font-size:13.5px;color:var(--mut)}
+.vt{display:grid;gap:8px}
+.vr{display:grid;grid-template-columns:170px minmax(0,1fr) 120px 44px;gap:8px;align-items:center}
+.vh{font-size:13px;color:var(--mut);font-weight:600}
+@media(max-width:640px){.vr{grid-template-columns:minmax(0,1fr) 110px 44px}.vr .vc{grid-column:1/-1}.vh{display:none}}
+pre{background:var(--soft);border:1.5px solid var(--line);border-radius:14px;padding:16px;font-size:13px;overflow-x:auto;margin:0}
+.spin{width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--org);border-radius:50%;animation:sp 0.8s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.load{display:grid;place-items:center;gap:12px;padding:80px 0;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+fieldset:disabled input,fieldset:disabled select,fieldset:disabled textarea{background:var(--soft);border-color:transparent;color:var(--ink);-webkit-text-fill-color:var(--ink);opacity:1;cursor:default}
+fieldset:disabled .iconbtn,fieldset:disabled .addv,fieldset:disabled .chip:not(.on),fieldset:disabled .vpick{display:none}
+fieldset:disabled .chip{cursor:default}
+.lock{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
+#auth{position:fixed;inset:0;z-index:80;background:var(--sky);display:grid;place-items:center;padding:20px;overflow:auto}
+#auth[hidden]{display:none}
+#auth .card{background:var(--bg);border-radius:24px;padding:clamp(22px,4vw,36px);width:min(440px,100%);display:grid;gap:16px;box-shadow:0 30px 80px rgb(16 34 58/.25)}
+#auth .card .brand{padding:0;color:var(--ink)}#auth .card .brand b{color:var(--ink)}#auth .card .brand small{color:var(--mut)}
+.who{display:flex;align-items:center;gap:10px;padding:10px 8px;border-top:1px solid rgb(255 255 255/.1);margin-top:6px;color:#dce8f3;font-size:14px}
+.who .av{width:34px;height:34px;border-radius:10px;background:var(--sky);color:#0b1d30;display:grid;place-items:center;font:700 15px Outfit,sans-serif;flex:none}
+.who button{margin-left:auto;background:none;border:0;color:#9fb4c8;cursor:pointer;padding:8px;border-radius:8px}.who button:hover{color:#fff;background:rgb(255 255 255/.08)}
+body.op .adm{display:none!important}
+#au-e,#um-e{color:var(--red);font-weight:500}
+.dot{width:16px;height:16px;border-radius:50%;flex:none;display:inline-block;border:1.5px solid rgb(16 34 58/.25);vertical-align:-3px}
+.cr{display:grid;grid-template-columns:56px minmax(0,1fr) 44px;gap:8px;align-items:center}
+.cr input[type=color]{padding:4px;height:46px;cursor:pointer}
+.pbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pbtns .drop{padding:14px 10px}
+.full .pbtns{display:none}.full .pfull{display:block}.pfull{display:none}
+.mod:not(.editing) .thumb button{display:none}
+.thumb.rm img{opacity:.25}
+.thumb.rm::after{content:"Da eliminare";position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:12px;font-weight:600;color:var(--red)}
+.thumb.rm button{background:var(--red)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#4fb3e8"/><path d="M9 41c0-3 2-5 5-5h9l6-9c1-2 3-2 5-1l4 3c2 1 3 3 5 4l9 4c4 2 6 4 6 7v2H9z" fill="#fff"/><path d="M26 36l3-4M31 37l3-4" stroke="#4fb3e8" stroke-width="2" stroke-linecap="round"/><rect x="9" y="44" width="49" height="6" rx="3" fill="#10223a"/><path d="M47 6l2.2 5.8L55 14l-5.8 2.2L47 22l-2.2-5.8L39 14l5.8-2.2z" fill="#ff7a1a"/><circle cx="36" cy="10" r="2.2" fill="#fff"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-wash" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><circle cx="12" cy="13" r="4.5"/><path d="M7.5 6.5h2M14 6.5h.01M16.5 6.5h.01"/></symbol>
+ <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.5"/></symbol>
+ <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+ <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+ <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+ <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+ <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></symbol>
+ <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+ <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+ <symbol id="i-out" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></symbol>
+ <symbol id="t-Scarpe" viewBox="0 0 24 24"><path d="M2.5 15.5c0-1.4 1-2.4 2.4-2.4H8.6l3-4.6 2.2 1.6c1 .7 2.1 1.4 3.3 1.9l3 1.4c1 .5 1.5 1.3 1.5 2.3v1.3H2.5zM2.5 19h19"/></symbol>
+ <symbol id="t-Stivali" viewBox="0 0 24 24"><path d="M8 3h6v10l5 2.2c1.2.5 2 1.5 2 2.8V20H5V3.5M5 20h16"/></symbol>
+ <symbol id="t-Borsa" viewBox="0 0 24 24"><path d="M4.5 9h15l-1.2 11.5H5.7zM8.5 9V7a3.5 3.5 0 0 1 7 0v2"/></symbol>
+ <symbol id="t-Passeggino" viewBox="0 0 24 24"><path d="M3 5h2.5l2.5 9h10M9.5 14a7.5 7.5 0 0 1 9.5-8v8"/><circle cx="9" cy="18.5" r="1.8"/><circle cx="17" cy="18.5" r="1.8"/></symbol>
+ <symbol id="t-Ciabatte" viewBox="0 0 24 24"><path d="M3 16h18v2.5H3zM6 16c0-4 2.5-7.5 6-7.5s6 3.5 6 7.5"/></symbol>
+ <symbol id="t-Trolley" viewBox="0 0 24 24"><rect x="6" y="7" width="12" height="12" rx="2"/><path d="M10 7V3.5h4V7M10 10v6M14 10v6M9 19v2M15 19v2"/></symbol>
+ <symbol id="t-Seggiolino" viewBox="0 0 24 24"><path d="M8 3.5c-1.5 3-2 7-1 10.5l1.5 3.5H18M8.5 11H14l2.5 4M5 20.5h14"/></symbol>
+ <symbol id="t-Casco" viewBox="0 0 24 24"><path d="M3 16a9 9 0 0 1 18 0v1.5H3zM12 7v5M3 17.5h18"/></symbol>
+ <symbol id="t-Zaino" viewBox="0 0 24 24"><path d="M6.5 9a5.5 5.5 0 0 1 11 0v12h-11zM9 15h6v3H9zM10 3.5h4"/></symbol>
+ <symbol id="t-Altro" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.5"/></symbol>
+</svg>
+
+<div class="app">
+ <aside class="side">
+  <div class="brand"><svg class="logo"><use href="#logo"/></svg><div><b>Rinnova</b><small>Laboratorio lavorazioni</small></div></div>
+  <a class="btn pri new" href="#nuovo"><svg><use href="#i-plus"/></svg>Nuovo ingresso</a>
+  <nav class="nav">
+   <a href="#home" data-r="home"><svg class="ic"><use href="#i-home"/></svg>Panoramica</a>
+   <a href="#pezzi" data-r="pezzi"><svg class="ic"><use href="#i-search"/></svg>Pezzi e ricerca<span class="cnt" id="c-casa"></span></a>
+   <a href="#lavanderie" data-r="lavanderie"><svg class="ic"><use href="#i-wash"/></svg>Lavanderie<span class="cnt" id="c-lav"></span></a>
+   <a href="#listini" data-r="listini"><svg class="ic"><use href="#i-tag"/></svg>Listini prezzi</a>
+   <a href="#dati" data-r="dati" class="adm"><svg class="ic"><use href="#i-db"/></svg>Dati e backup</a>
+   <a href="#impostazioni" data-r="impostazioni"><svg class="ic"><use href="#i-gear"/></svg>Impostazioni</a>
+  </nav>
+  <div class="foot" id="mode-note">Connessione all'archivio…</div>
+  <div class="who" id="who" hidden></div>
+ </aside>
+ <div>
+  <div class="mtop"><svg class="logo"><use href="#logo"/></svg><b>Rinnova</b><a href="#impostazioni" aria-label="Impostazioni"><svg class="ic"><use href="#i-gear"/></svg></a></div>
+  <main id="view"><div class="load"><span class="spin"></span>Apertura dell'archivio…</div></main>
+ </div>
+</div>
+<nav class="bnav nav">
+ <a href="#home" data-r="home"><svg class="ic"><use href="#i-home"/></svg>Home</a>
+ <a href="#pezzi" data-r="pezzi"><svg class="ic"><use href="#i-search"/></svg>Pezzi</a>
+ <a href="#nuovo" data-r="nuovo" class="plus"><span><svg class="ic"><use href="#i-plus"/></svg></span>Ingresso</a>
+ <a href="#lavanderie" data-r="lavanderie"><svg class="ic"><use href="#i-wash"/></svg>Lavanderie</a>
+ <a href="#listini" data-r="listini"><svg class="ic"><use href="#i-tag"/></svg>Listini</a>
+</nav>
+
+<div class="ov" id="ov" hidden></div>
+<div class="ov" id="ask" hidden></div>
+<div class="lb" id="lb" hidden></div>
+<div id="auth" hidden></div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+{
+/* ---------- utilità ---------- */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const fmtD=s=>{if(!s)return'—';const [y,m,d]=String(s).slice(0,10).split('-');return d+'/'+m+'/'+y};
+const EUR=new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'});
+const eur=n=>EUR.format(+n||0);
+const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isNaN(n)?0:Math.round(n*100)/100};
+const ic=(n,c='ic')=>`<svg class="${c}"><use href="#${n}"/></svg>`;
+const TIPI=['Scarpe','Stivali','Ciabatte','Borsa','Trolley','Zaino','Passeggino','Seggiolino','Casco','Altro'];
+const ICO=[[/stival|ugg/i,'Stivali'],[/ciabatt|birk/i,'Ciabatte'],[/scarp|sneak|mocass|sandal/i,'Scarpe'],[/trolley|valig/i,'Trolley'],[/zain/i,'Zaino'],[/bors/i,'Borsa'],[/passegg/i,'Passeggino'],[/seggiol|ovetto|navett|materass|bimbo/i,'Seggiolino'],[/casc/i,'Casco']];
+const HEX=/^#[0-9a-f]{6}$/i;
+const colori=()=>(S.meta.imp?.colori_biglietto||[]).filter(c=>c&&c.nome);
+const colHex=n=>{const c=colori().find(x=>x.nome===n);return c&&HEX.test(c.hex)?c.hex:'#cccccc'};
+const dot=n=>n?`<span class="dot" style="background:${colHex(n)}" title="Biglietto ${esc(n)}"></span>`:'';
+function colorPicker(box,sel,onPick){
+ const cs=colori();
+ box.innerHTML=cs.length?cs.map(c=>`<button type="button" class="chip${c.nome===sel?' on':''}" data-cb="${esc(c.nome)}">${dot(c.nome)}${esc(c.nome)}</button>`).join(''):'<span class="up">Nessun colore impostato: aggiungili in Impostazioni.</span>';
+ box.onclick=e=>{const b=e.target.closest('[data-cb]');if(!b)return;const on=!b.classList.contains('on');$$('.chip',box).forEach(c=>c.classList.toggle('on',on&&c===b));onPick(on?b.dataset.cb:'')};
+}
+const tIcon=t=>ic('t-'+((ICO.find(([r])=>r.test(t||''))||[0,'Altro'])[1]));
+const STATI={lavorazione:['In lavorazione','st-lav'],pronto:['Pronto','st-pro'],consegnato:['Consegnato','st-con']};
+const pill=s=>{const x=STATI[s]||STATI.lavorazione;return `<span class="pill ${x[1]}">${x[0]}</span>`};
+const nowIso=()=>new Date().toISOString();
+let tT;function toast(m,err){const t=$('#toast');t.textContent=m;t.className='toast'+(err?' err':'');t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>t.hidden=true,err?5000:2600)}
+
+/* ---------- stato e archivio ---------- */
+const COLS=['lavanderie','listini','pezzi','utenti'];
+const S={lavanderie:new Map(),listini:new Map(),pezzi:new Map(),meta:{},ready:{},mode:'loading',db:null,assets:null,dl:null};
+async function api(a,{method='GET',body,form,query=''}={}){
+ let r;
+ try{r=await fetch('api.php?a='+a+query,{method,credentials:'same-origin',cache:'no-store',headers:form?{'X-Rinnova':'1'}:{'Content-Type':'application/json','X-Rinnova':'1'},body:form||(body!==undefined?JSON.stringify(body):undefined)})}
+ catch(e){throw new Error('Server non raggiungibile: controlla la connessione')}
+ let j={};try{j=await r.json()}catch(e){}
+ if(r.status===401&&!['login','stato','setup'].includes(a))Auth.expired();
+ if(!r.ok)throw Object.assign(new Error(j.errore||('Errore del server ('+r.status+')')),{status:r.status});
+ return j;
+}
+const Store={since:null,timer:null,
+ async init(){
+  S.mode='web';S.dl=true;
+  $('#mode-note').textContent='Archivio online · MySQL';
+  try{const st=await api('stato');Auth.kind=st.primo_avvio?'setup':'login';if(st.utente){Auth.me=st.utente;await this.start()}}
+  catch(e){Auth.kind='errore';Auth.err=e.message}
+  route(true);
+ },
+ async start(){
+  this.since=null;await this.sync();
+  clearInterval(this.timer);this.timer=setInterval(()=>{if(document.visibilityState==='visible'&&Auth.me)this.sync().catch(()=>{})},15000);
+ },
+ stop(){clearInterval(this.timer);this.timer=null;this.since=null;for(const c of COLS){S[c]=new Map();S.ready[c]=false}},
+ async sync(){
+  const j=await api('sync',{query:this.since?'&since='+encodeURIComponent(this.since):''});
+  for(const c of COLS){
+   if(!this.since)S[c]=new Map();
+   for(const o of j[c]||[])S[c].set(o.id,o);
+   S.ready[c]=true;
+  }
+  for(const d of j.eliminati||[])S[d.c]?.delete(d.id);
+  S.meta.contatori=j.contatori||{};S.meta.imp=j.impostazioni||{};S.ready.meta=true;
+  if(j.utente)Auth.me=j.utente;
+  const t=new Date(String(j.now).replace(' ','T')+'Z');this.since=new Date(t.getTime()-3000).toISOString();
+  schedule();
+ },
+ persist(){},
+ async save(c,o){
+  try{const r=await api('salva',{method:'POST',body:{c,o}});S[c].set(r.o.id,r.o);schedule();return r.o}
+  catch(e){toast(e.message,true);throw e}
+ },
+ async remove(c,id){
+  try{await api('elimina',{method:'POST',body:{c,id}});S[c].delete(id);schedule()}
+  catch(e){toast(e.message,true);throw e}
+ },
+ async setImp(o){
+  for(const [k,v] of Object.entries(o)){const r=await api('impostazione',{method:'POST',body:{k,v}});S.meta.imp=r.impostazioni||{};S.meta.contatori=r.contatori||{}}
+  schedule();
+ },
+ async setMeta(k,v){const r=await api('impostazione',{method:'POST',body:{k,v}});S.meta.contatori=r.contatori||{};schedule()},
+ async setCounter(){}
+};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Auth.me&&Store.timer)Store.sync().catch(()=>{})});
+const allReady=()=>COLS.every(c=>S.ready[c]);
+
+/* ---------- regole di dominio ---------- */
+function listinoDefault(){const a=[...S.listini.values()];return a.find(l=>l.predefinito)||a[0]||null}
+function listinoDi(lavId){const l=S.lavanderie.get(lavId);return (l&&l.listino_id&&S.listini.get(l.listino_id))||listinoDefault()}
+const annoAttivo=()=>Math.max(new Date().getFullYear(),+((S.meta.contatori||{}).anno_attivo||0));
+function nextCode(){
+ const yy=String(annoAttivo()).slice(2);
+ let max=+((S.meta.contatori||{})[yy]||0);
+ for(const p of S.pezzi.values()){const m=/^(\d{2})-(\d+)$/.exec(p.codice||'');if(m&&m[1]===yy)max=Math.max(max,+m[2])}
+ const n=max+1;return{code:yy+'-'+String(n).padStart(4,'0'),yy,n};
+}
+const inCasa=p=>p.stato!=='consegnato';
+const lavName=id=>S.lavanderie.get(id)?.nome||'Lavanderia rimossa';
+const sortPez=a=>a.sort((x,y)=>(inCasa(y)-inCasa(x))||String(y.stato==='consegnato'?y.data_consegna:y.data_ingresso).localeCompare(String(x.stato==='consegnato'?x.data_consegna:x.data_ingresso))||String(y.codice).localeCompare(String(x.codice)));
+function matches(p,q){
+ if(!q)return true;
+ const hay=[p.codice,(p.codice||'').replace('-',''),p.id_lav,p.colore_biglietto,p.tipo,p.descrizione,p.marca,p.colore,p.note,lavName(p.lavanderia_id),...(p.lavorazioni||[]).map(x=>x.nome)].join(' ').toLowerCase();
+ return q.toLowerCase().split(/\s+/).filter(Boolean).every(t=>hay.includes(t));
+}
+const photoSrc=f=>'api.php?a=foto&id='+encodeURIComponent(f.id);
+
+function rowHTML(p){
+ const sub=[p.marca,p.colore].filter(Boolean).join(' · ');
+ return `<button class="row" data-open="${esc(p.id)}">
+  <span class="tag">${esc(p.codice)}</span>
+  <span><div class="t">${p.id_lav||p.colore_biglietto?`<span class="badge def" title="ID lavanderia">${dot(p.colore_biglietto)} ID ${esc(p.id_lav||'—')}</span> `:''}${tIcon(p.tipo)} ${esc(p.descrizione||p.tipo)}</div>
+  <div class="s"><span>${esc(lavName(p.lavanderia_id))}</span>${sub?`<span>${esc(sub)}</span>`:''}<span>${ic('i-cal')} ${p.stato==='consegnato'?'consegnato '+fmtD(p.data_consegna):'entrato '+fmtD(p.data_ingresso)}</span>${(p.foto_prima?.length||p.foto_dopo?.length)?`<span>${ic('i-cam')} ${(p.foto_prima?.length||0)}/${(p.foto_dopo?.length||0)}</span>`:''}</div></span>
+  <span class="r">${pill(p.stato)}<b>${eur(p.totale)}</b></span></button>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){e.preventDefault();Detail.open(b.dataset.open)}});
+
+/* ---------- dialoghi ---------- */
+function ask(msg,ok='Conferma',danger){
+ return new Promise(res=>{
+  const a=$('#ask');a.hidden=false;
+  a.innerHTML=`<div class="mod sm" role="dialog" aria-modal="true"><div class="mbody"><h3>${esc(msg)}</h3></div><div class="mfoot"><span class="sp"></span><button class="btn" data-a="0">Annulla</button><button class="btn ${danger?'ink':'pri'}" data-a="1">${esc(ok)}</button></div></div>`;
+  const done=v=>{a.hidden=true;a.innerHTML='';res(v)};
+  a.onclick=e=>{const b=e.target.closest('[data-a]');if(b)done(b.dataset.a==='1');else if(e.target===a)done(false)};
+  $('[data-a="1"]',a).focus();
+ });
+}
+async function ask2(msg,code){
+ if(!await ask(msg,'Elimina',true))return false;
+ return ask(`Ultima conferma: stai per eliminare definitivamente ${code}. Non si potrà annullare. Procedo?`,'Sì, elimina definitivamente',true);
+}
+const Modal={
+ open(html,cls=''){Detail.id=null;const o=$('#ov');o.innerHTML=`<div class="mod ${cls}" role="dialog" aria-modal="true">${html}</div>`;o.hidden=false;document.body.style.overflow='hidden';return o.firstElementChild},
+ close(){const o=$('#ov');o.hidden=true;o.innerHTML='';document.body.style.overflow='';Detail.id=null}
+};
+$('#ov').addEventListener('mousedown',e=>{if(e.target.id==='ov')Modal.close()});
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if(!$('#lb').hidden)LB.close();else if(!$('#ask').hidden)$('#ask [data-a="0"]').click();else if(!$('#ov').hidden)Modal.close()}
+ if(!$('#lb').hidden){if(e.key==='ArrowRight')LB.go(1);if(e.key==='ArrowLeft')LB.go(-1)}
+});
+const LB={list:[],i:0,
+ open(list,i){this.list=list;this.i=i;this.draw();$('#lb').hidden=false},
+ draw(){const l=$('#lb');l.innerHTML=`<img alt="Foto ${this.i+1}" src="${esc(photoSrc(this.list[this.i]))}"><div class="nav2"><button class="btn" data-l="-1">‹ Prec.</button><span>${this.i+1} / ${this.list.length}</span><button class="btn" data-l="1">Succ. ›</button><button class="btn" data-l="x">Chiudi</button></div>`},
+ go(d){this.i=(this.i+d+this.list.length)%this.list.length;this.draw()},
+ close(){$('#lb').hidden=true;$('#lb').innerHTML=''}
+};
+$('#lb').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){b.dataset.l==='x'?LB.close():LB.go(+b.dataset.l)}else if(e.target.id==='lb')LB.close()});
+
+/* ---------- foto ---------- */
+function shrink(file,max,q,asData){
+ return new Promise((res,rej)=>{
+  const img=new Image(),u=URL.createObjectURL(file);
+  img.onload=()=>{let w=img.naturalWidth,h=img.naturalHeight;const k=Math.min(1,max/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);
+   const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);URL.revokeObjectURL(u);
+   if(asData)res(c.toDataURL('image/jpeg',q));else c.toBlob(b=>b?res(b):rej(new Error('conversione non riuscita')),'image/jpeg',q)};
+  img.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('formato immagine non leggibile'))};
+  img.src=u;
+ });
+}
+async function uploadPhoto(pid,field,file){
+ const blob=await shrink(file,1800,.84);const fd=new FormData();
+ fd.append('pezzo_id',pid);fd.append('fase',field==='foto_dopo'?'dopo':'prima');fd.append('file',blob,'foto.jpg');
+ const r=await api('upload',{method:'POST',form:fd});S.pezzi.set(r.o.id,r.o);schedule();
+}
+const MAXF=3;
+async function addPhotos(pid,field,files,onProg){
+ const have=(S.pezzi.get(pid)?.[field]||[]).length,room=Math.max(0,MAXF-have);
+ if(files.length>room)toast(room?`Massimo ${MAXF} foto: carico solo le prime ${room}`:`Hai già ${MAXF} foto: eliminane una per aggiungerne un'altra`,true);
+ files=[...files].slice(0,room);
+ let ok=0;
+ for(const [i,f] of [...files].entries()){
+  onProg&&onProg(`Caricamento foto ${i+1} di ${files.length}…`);
+  try{await uploadPhoto(pid,field,f);ok++}
+  catch(e){toast('Foto "'+f.name+'": '+(e.message||e.code),true)}
+ }
+ onProg&&onProg('');return ok;
+}
+
+/* ---------- viste ---------- */
+const V={};let cur=null;
+function route(force){
+ if(S.mode==='loading')return;
+ if(!Auth.gate())return;
+ const h=(location.hash||'#home').slice(1);let name=V[h]?h:'home';if(name==='dati'&&!Auth.admin())name='home';
+ if(cur!==name||force===true){cur=name;const v=$('#view');v.innerHTML='';V[name].mount(v);$$('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===name));window.scrollTo(0,0)}
+ V[cur].refresh&&V[cur].refresh();badges();
+}
+addEventListener('hashchange',()=>route());
+let rq=0;
+function schedule(){if(rq||S.mode==='loading')return;rq=requestAnimationFrame(()=>{rq=0;if(!Auth.gate()){cur=null;return}if(!cur){route(true);return}V[cur].refresh&&V[cur].refresh();Detail.refresh();badges()})}
+function badges(){const n=[...S.pezzi.values()].filter(inCasa).length;$('#c-casa').textContent=n||'';$('#c-lav').textContent=S.lavanderie.size||''}
+
+/* Panoramica */
+V.home={
+ mount(el){
+  el.innerHTML=`<section class="band"><div class="wrap">
+   <h1 id="h-t">Il laboratorio oggi</h1><p id="h-p"></p>
+   <div class="figs" id="h-f"></div>
+   <form class="qs" id="h-q"><div class="in">${ic('i-search')}<input id="h-qi" type="search" placeholder="Cerca per codice, lavanderia, marca, descrizione…" aria-label="Cerca"></div><a class="btn pri" href="#nuovo">${ic('i-plus')}Nuovo ingresso</a></form>
+  </div></section>
+  <div class="wrap"><div class="cols">
+   <section class="sec"><h2>Pronti da riconsegnare <span class="n" id="h-rn">0</span></h2><div class="list" id="h-r"></div></section>
+   <section class="sec"><h2>In lavorazione <span class="n" id="h-ln">0</span></h2><div class="list" id="h-l"></div></section>
+  </div></div>`;
+  $('#h-q').onsubmit=e=>{e.preventDefault();V.pezzi.q=$('#h-qi').value.trim();V.pezzi.st=V.pezzi.q?'tutti':'casa';location.hash='#pezzi'};
+ },
+ refresh(){
+  if(!allReady()){$('#h-p').textContent='Caricamento dell\'archivio…';}
+  const P=[...S.pezzi.values()];
+  const lav=P.filter(p=>p.stato==='lavorazione'),pro=P.filter(p=>p.stato==='pronto');
+  const m=today().slice(0,7);const cm=P.filter(p=>p.stato==='consegnato'&&String(p.data_consegna).startsWith(m));
+  const val=[...lav,...pro].reduce((s,p)=>s+(+p.totale||0),0);
+  const n=lav.length+pro.length;
+  $('#h-t').textContent=n?`${n} ${n===1?'pezzo':'pezzi'} in laboratorio`:'Laboratorio libero';
+  if(allReady())$('#h-p').textContent=pro.length?`${pro.length} ${pro.length===1?'è pronto':'sono pronti'} per tornare in lavanderia.`:(S.lavanderie.size?'Nessun pezzo in attesa di riconsegna.':'Inizia aggiungendo la prima lavanderia e il listino prezzi.');
+  $('#h-f').innerHTML=[[lav.length,'In lavorazione'],[pro.length,'Pronti da consegnare',pro.length>0],[cm.length,'Consegnati questo mese'],[eur(val),'Valore in laboratorio']].map(([v,l,h])=>`<div class="fig${h?' hot':''}"><b>${esc(v)}</b><span>${l}</span></div>`).join('');
+  $('#h-rn').textContent=pro.length;$('#h-ln').textContent=lav.length;
+  const g={};for(const p of sortPez(pro))(g[p.lavanderia_id]=g[p.lavanderia_id]||[]).push(p);
+  $('#h-r').innerHTML=Object.keys(g).length?Object.entries(g).map(([lid,ps])=>`<div class="grp"><header><b>${esc(lavName(lid))}</b><button class="btn" data-del="${esc(lid)}">${ic('i-truck')}Consegna tutti (${ps.length})</button></header>${ps.map(rowHTML).join('')}</div>`).join(''):`<div class="empty">Quando un pezzo è finito, segnalo come “Pronto” dalla sua scheda: comparirà qui raggruppato per lavanderia.</div>`;
+  $('#h-l').innerHTML=lav.length?sortPez(lav).slice(0,12).map(rowHTML).join('')+(lav.length>12?`<a class="btn ghost" href="#pezzi">Vedi tutti (${lav.length})</a>`:''):`<div class="empty">Nessun pezzo in lavorazione. Registra un ingresso con il pulsante arancione.</div>`;
+  $$('[data-del]',$('#h-r')).forEach(b=>b.onclick=()=>deliverAll(b.dataset.del));
+ }
+};
+async function deliverAll(lid){
+ const ps=[...S.pezzi.values()].filter(p=>p.lavanderia_id===lid&&p.stato==='pronto');
+ if(!ps.length)return;
+ if(!await ask(`Segnare ${ps.length} ${ps.length===1?'pezzo':'pezzi'} come riconsegnati a ${lavName(lid)}? Le schede verranno chiuse con data di oggi.`,'Consegna e chiudi'))return;
+ for(const p of ps){const c=S.pezzi.get(p.id);if(c)await Store.save('pezzi',{...c,stato:'consegnato',data_consegna:today()})}
+ toast(`${ps.length} schede chiuse`);
+}
+
+/* Pezzi e ricerca */
+V.pezzi={q:'',st:'casa',lav:'',tipo:'',
+ mount(el){
+  el.innerHTML=`<div class="wrap"><div class="ph"><div><h1>Pezzi e ricerca</h1><p>Tutto ciò che è in laboratorio e lo storico delle consegne.</p></div><a class="btn pri" href="#nuovo">${ic('i-plus')}Nuovo ingresso</a></div>
+   <div class="bar"><div class="grow">${ic('i-search')}<input id="p-q" type="search" placeholder="Codice (es. 26-0014), ID LAV, marca, descrizione, lavanderia…" aria-label="Cerca"></div>
+   <select id="p-l" aria-label="Lavanderia"></select><select id="p-t" aria-label="Tipo"><option value="">Tutti i tipi</option>${[...new Set([...S.pezzi.values()].map(p=>p.tipo).filter(Boolean))].sort().map(t=>`<option>${esc(t)}</option>`).join('')}</select></div>
+   <div class="bar"><div class="seg" id="p-s">${[['casa','In laboratorio'],['lavorazione','In lavorazione'],['pronto','Pronti'],['consegnato','Consegnati'],['archivio','Archivio anni chiusi'],['tutti','Tutti']].map(([k,l])=>`<button data-s="${k}">${l}</button>`).join('')}</div></div>
+   <div class="meta" id="p-m"></div><div class="list" id="p-r"></div></div>`;
+  const q=$('#p-q');q.value=this.q;q.oninput=()=>{this.q=q.value.trim();this.refresh()};
+  $('#p-l').onchange=e=>{this.lav=e.target.value;this.refresh()};
+  $('#p-t').value=this.tipo;$('#p-t').onchange=e=>{this.tipo=e.target.value;this.refresh()};
+  $('#p-s').onclick=e=>{const b=e.target.closest('[data-s]');if(b){this.st=b.dataset.s;this.refresh()}};
+  if(this.q)q.focus();
+ },
+ refresh(){
+  const sel=$('#p-l');
+  if(document.activeElement!==sel){sel.innerHTML=`<option value="">Tutte le lavanderie</option>`+[...S.lavanderie.values()].sort((a,b)=>a.nome.localeCompare(b.nome)).map(l=>`<option value="${esc(l.id)}">${esc(l.nome)}</option>`).join('');sel.value=this.lav}
+  $$('#p-s button').forEach(b=>b.classList.toggle('on',b.dataset.s===this.st));
+  const st=this.st;
+  const r=sortPez([...S.pezzi.values()].filter(p=>(st==='tutti'||(st==='archivio'?p.archiviato:!p.archiviato&&(st==='casa'?inCasa(p):p.stato===st)))&&(!this.lav||p.lavanderia_id===this.lav)&&(!this.tipo||p.tipo===this.tipo)&&matches(p,this.q)));
+  const tot=r.reduce((s,p)=>s+(+p.totale||0),0);
+  $('#p-m').textContent=allReady()?`${r.length} ${r.length===1?'pezzo':'pezzi'} · totale ${eur(tot)}`:'Caricamento…';
+  const shown=r.slice(0,200);
+  $('#p-r').innerHTML=shown.length?shown.map(rowHTML).join('')+(r.length>200?`<div class="meta">Mostrati i primi 200: affina la ricerca.</div>`:''):`<div class="empty">${S.pezzi.size?'Nessun pezzo corrisponde alla ricerca.':'Ancora nessun pezzo registrato.'}</div>`;
+ }
+};
+
+/* Nuovo ingresso */
+function vocePicker(box,lis,selId,onPick){
+ if(!lis){box.innerHTML=`<div class="up">Nessun listino: <a href="#listini">creane uno</a> per scegliere il pezzo con un tocco.</div>`;return}
+ const g={};for(const v of lis.voci||[])(g[v.categoria||'Generale']=g[v.categoria||'Generale']||[]).push(v);
+ box.innerHTML=`<div class="up">Listino applicato: <b>${esc(lis.nome)}</b></div>`+Object.entries(g).map(([c,vs])=>`<div class="vcat">${esc(c)}</div><div class="chips">${vs.map(v=>`<button type="button" class="chip${v.id===selId?' on':''}" data-v="${esc(v.id)}">${tIcon(v.nome)}${esc(v.nome)} <small>${eur(v.prezzo)}</small></button>`).join('')}</div>`).join('')+`<div class="vcat">Fuori listino</div><div class="chips"><button type="button" class="chip${selId==='__altro'?' on':''}" data-v="__altro">${ic('t-Altro')}Altro · prezzo a mano</button></div>`;
+ box.onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=b.dataset.v==='__altro'?{id:'__altro',nome:'Altro',prezzo:null}:(lis.voci||[]).find(x=>x.id===b.dataset.v);if(!v)return;$$('.chip',box).forEach(c=>c.classList.toggle('on',c===b));onPick(v)};
+}
+V.nuovo={
+ mount(el){
+  const N=this.N={lav:this.N?.lav||'',voce:null,cb:'',files:[]};this.sig=null;
+  el.innerHTML=`<div class="wrap"><div class="ph"><div><h1>Nuovo ingresso</h1><p>Il codice viene assegnato al salvataggio: scrivilo sul cartellino del pezzo.</p></div><span class="tag" id="n-code" title="Prossimo codice">—</span></div>
+  <form class="form" id="n-f" novalidate>
+   <div class="panel"><h3><span class="k">1</span>Da quale lavanderia arriva</h3>
+    <div class="g3"><label>Lavanderia<select id="n-lav" required></select></label><label>ID LAV (numero sul biglietto della lavanderia)<input id="n-il" autocomplete="off" placeholder="es. 4521"></label><label>Data di ingresso<input type="date" id="n-di" value="${today()}"></label></div>
+    <div><div class="vcat" style="margin:0 0 8px">Colore del biglietto della lavanderia</div><div class="chips" id="n-cb"></div></div>
+    <div class="up" id="n-lavh"></div></div>
+   <div class="panel"><h3><span class="k">2</span>Che cos'è</h3>
+    <div id="n-v"></div>
+    <div class="g3"><label>Descrizione<input id="n-de" placeholder="es. Sneakers bianche in pelle" autocomplete="off"></label><label>Marca<input id="n-ma" autocomplete="off"></label><label>Colore<input id="n-co" autocomplete="off"></label></div>
+   </div>
+   <div class="panel"><h3><span class="k">3</span>Prezzo e consegna</h3>
+    <div class="tot"><span id="n-sel">Scegli il pezzo qui sopra</span><label style="width:150px">Prezzo €<input id="n-pr" inputmode="decimal" placeholder="0,00"></label></div>
+    <div class="g2"><label>Consegna prevista<input type="date" id="n-dp"></label><label>Note<input id="n-no" placeholder="Difetti, richieste particolari…"></label></div>
+   </div>
+   <div class="panel"><h3><span class="k">4</span>Foto prima della lavorazione <small class="up">(facoltative, massimo 3)</small></h3>
+    <div id="n-dz"><div class="pbtns"><label class="drop">${ic('i-cam')}<span>Scatta foto</span><input type="file" accept="image/*" capture="environment" class="sr"></label><label class="drop">${ic('i-up')}<span>Dalla galleria</span><input type="file" accept="image/*" multiple class="sr"></label></div><div class="up pfull">Hai caricato 3 foto, il massimo.</div></div>
+    <div class="pgrid" id="n-pv"></div></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end"><a class="btn" href="#home">Annulla</a><button class="btn pri" id="n-go" type="submit">${ic('i-check')}Registra e assegna codice</button></div>
+  </form></div>`;
+  const pick=v=>{N.voce=v;$('#n-sel').innerHTML=v?`${tIcon(v.nome)} <b>${esc(v.nome)}</b>`:'Scegli il pezzo qui sopra';if(v){$('#n-pr').value=v.prezzo==null?'':String(v.prezzo).replace('.',',');if(v.prezzo==null)$('#n-pr').focus()}};
+  const upd=()=>{
+   if(!N.lav){$('#n-v').innerHTML='<div class="up">Scegli prima la lavanderia: qui compariranno i pezzi del suo listino con il prezzo.</div>';return}
+   const lis=listinoDi(N.lav);
+   if(N.voce&&N.voce.id!=='__altro'){const same=(lis?.voci||[]).find(x=>x.id===N.voce.id)||(lis?.voci||[]).find(x=>x.nome===N.voce.nome);pick(same||null)}
+   vocePicker($('#n-v'),lis,N.voce?.id,pick);
+  };
+  this.upd=upd;
+  $('#n-lav').onchange=e=>{N.lav=e.target.value;this.lavHint();upd()};
+  const addF=fs=>{const l=[...fs].filter(f=>f.type.startsWith('image/'));const room=MAXF-N.files.length;if(l.length>room)toast(`Massimo ${MAXF} foto prima`,true);N.files.push(...l.slice(0,Math.max(0,room)));this.prev()};
+  for(const inp of $$('#n-dz input[type=file]'))inp.onchange=e=>{addF(e.target.files);e.target.value=''};
+  for(const dz of $$('#n-dz .drop')){dz.ondragover=e=>{e.preventDefault();dz.classList.add('over')};dz.ondragleave=()=>dz.classList.remove('over');dz.ondrop=e=>{e.preventDefault();dz.classList.remove('over');addF(e.dataTransfer.files)}}
+  $('#n-pv').onclick=e=>{const b=e.target.closest('[data-rf]');if(b){N.files.splice(+b.dataset.rf,1);this.prev()}};
+  $('#n-f').onsubmit=e=>{e.preventDefault();this.submit()};
+  this.csig=null;
+  this.lavOpts();upd();this.lavHint();
+ },
+ prev(){
+  for(const u of this.urls||[])URL.revokeObjectURL(u);
+  this.urls=this.N.files.map(f=>URL.createObjectURL(f));$('#n-dz').classList.toggle('full',this.N.files.length>=MAXF);
+  $('#n-pv').innerHTML=this.urls.map((u,i)=>`<div class="thumb"><img src="${u}" alt="Anteprima ${i+1}"><button type="button" data-rf="${i}" aria-label="Rimuovi">${ic('i-x')}</button></div>`).join('');
+ },
+ lavOpts(){
+  const sel=$('#n-lav');if(!sel||document.activeElement===sel)return;
+  const ls=[...S.lavanderie.values()].filter(l=>l.attiva!==false).sort((a,b)=>a.nome.localeCompare(b.nome));
+  const sig=ls.map(l=>l.id+l.nome).join('|');if(sig===this.sig)return;this.sig=sig;
+  sel.innerHTML=`<option value="">Scegli la lavanderia…</option>`+ls.map(l=>`<option value="${esc(l.id)}">${esc(l.nome)}</option>`).join('');
+  if(this.N.lav&&S.lavanderie.has(this.N.lav))sel.value=this.N.lav;else if(ls.length===1){sel.value=ls[0].id;this.N.lav=ls[0].id;this.upd()}
+  this.lavHint();
+ },
+ lavHint(){const h=$('#n-lavh');if(!h)return;h.innerHTML=S.lavanderie.size?'':`Nessuna lavanderia in archivio. <a href="#" id="n-nl">Aggiungi la prima</a>.`;const a=$('#n-nl');if(a)a.onclick=e=>{e.preventDefault();LavModal.open(null)}},
+ refresh(){
+  const cs=JSON.stringify(colori());if(cs!==this.csig&&$('#n-cb')){this.csig=cs;colorPicker($('#n-cb'),this.N.cb,c=>this.N.cb=c)}
+  this.lavOpts();
+  $('#n-code').textContent=allReady()?nextCode().code:'…';
+  $('#n-go').disabled=!allReady();
+ },
+ async submit(){
+  const N=this.N;
+  if(!N.lav){toast('Scegli la lavanderia',true);$('#n-lav').focus();return}
+  if(!N.voce){toast('Scegli che pezzo è',true);$('#n-v').scrollIntoView({block:'center'});return}
+  if(!allReady()){toast('Attendi il caricamento dell\'archivio',true);return}
+  $('#n-go').disabled=true;
+  const prezzo=num($('#n-pr').value),vid=N.voce.id==='__altro'?null:N.voce.id;
+  let {code}=nextCode();
+  let p={id:uid(),codice:code,lavanderia_id:N.lav,tipo:N.voce.nome,voce_id:vid,id_lav:$('#n-il').value.trim(),colore_biglietto:N.cb||'',descrizione:$('#n-de').value.trim(),marca:$('#n-ma').value.trim(),colore:$('#n-co').value.trim(),
+   lavorazioni:[{voce_id:vid,nome:N.voce.nome,prezzo}],totale:prezzo,
+   listino_id:listinoDi(N.lav)?.id||null,stato:'lavorazione',data_ingresso:$('#n-di').value||today(),data_prevista:$('#n-dp').value||null,data_pronto:null,data_consegna:null,
+   note:$('#n-no').value.trim(),foto_prima:[],foto_dopo:[],creato_il:nowIso(),creato_da:Auth.me?.id||null};
+  try{p=await Store.save('pezzi',p);code=p.codice}catch(e){$('#n-go').disabled=false;return}
+  const files=N.files.slice();
+  const m=Modal.open(`<div class="mbody" style="text-align:center;justify-items:center;padding:40px 24px"><div class="up">Pezzo registrato · scrivi questo codice sul cartellino</div><span class="tag big">${esc(code)}</span><div><b>${esc(lavName(p.lavanderia_id))}</b>${p.id_lav?' · ID LAV '+esc(p.id_lav):''} · ${esc(p.tipo)}${p.descrizione?' · '+esc(p.descrizione):''}</div><div class="up" id="s-up"></div></div><div class="mfoot"><button class="btn" id="s-o">Apri scheda</button><span class="sp"></span><button class="btn pri" id="s-n">${ic('i-plus')}Altro ingresso</button></div>`,'sm');
+  $('#s-o',m).onclick=()=>Detail.open(p.id);
+  $('#s-n',m).onclick=()=>{Modal.close();route(true)};
+  this.N.files=[];this.N.voce=null;this.N.cb='';
+  if(files.length){await addPhotos(p.id,'foto_prima',files,t=>{const u=$('#s-up');if(u)u.textContent=t||`${files.length} foto “prima” salvate`})}
+ }
+};
+
+/* Scheda pezzo */
+const Detail={id:null,D:null,
+ open(id){
+  const p=S.pezzi.get(id);if(!p)return;
+  this.D={lav:p.lavanderia_id,rm:new Set()};
+  const lavs=[...S.lavanderie.values()].sort((a,b)=>a.nome.localeCompare(b.nome));
+  const m=Modal.open(`<div class="mhead" id="d-h"></div>
+  <div class="mbody">
+   <div class="ph2">
+    ${['prima','dopo'].map(k=>`<section class="pbox ${k==='prima'?'pre':'post'}" data-f="foto_${k}"><header><b>Foto ${k==='prima'?'prima della':'dopo la'} lavorazione</b><span class="up" data-c></span></header><div class="pgrid" data-g></div><div class="pbtns"><label class="drop">${ic('i-cam')}<span>Scatta foto</span><input type="file" accept="image/*" capture="environment" class="sr"></label><label class="drop">${ic('i-up')}<span>Dalla galleria</span><input type="file" accept="image/*" multiple class="sr"></label></div><div class="up pfull">Hai caricato le 3 foto ${k}. Per sostituirne una, eliminala con il cestino.</div><div class="up" data-p></div></section>`).join('')}
+   </div>
+   <div class="lock" id="d-lk"></div>
+   <fieldset id="d-fs" disabled><div class="dg">
+    <div class="form">
+     <div class="g2"><label>Lavanderia<select id="d-lav">${lavs.map(l=>`<option value="${esc(l.id)}">${esc(l.nome)}</option>`).join('')}${S.lavanderie.has(p.lavanderia_id)?'':`<option value="${esc(p.lavanderia_id)}">Lavanderia rimossa</option>`}</select></label>
+     <label>Pezzo<select id="d-vo"></select></label></div>
+     <div class="g2"><label>ID LAV (biglietto lavanderia)<input id="d-il" value="${esc(p.id_lav)}"></label><label>Colore biglietto<select id="d-cb"><option value="">—</option>${[...new Set([...colori().map(c=>c.nome),...(p.colore_biglietto?[p.colore_biglietto]:[])])].map(n=>`<option>${esc(n)}</option>`).join('')}</select></label></div>
+     <label>Descrizione<input id="d-de" value="${esc(p.descrizione)}"></label>
+     <div class="g2"><label>Marca<input id="d-ma" value="${esc(p.marca)}"></label><label>Colore<input id="d-co" value="${esc(p.colore)}"></label></div>
+     <div class="g2"><label>Data ingresso<input type="date" id="d-di" value="${esc(p.data_ingresso||'')}"></label><label>Consegna prevista<input type="date" id="d-dp" value="${esc(p.data_prevista||'')}"></label></div>
+     <label>Note<textarea id="d-no">${esc(p.note)}</textarea></label>
+    </div>
+    <div class="form">
+     <div class="up" id="d-lis"></div>
+     <div class="tot"><span>Prezzo</span><label style="width:150px"><span class="sr">Prezzo €</span><input id="d-pr" inputmode="decimal" value="${esc(String(p.totale??'').replace('.',','))}"></label></div>
+    </div>
+   </div></fieldset>
+  </div>
+  <div class="mfoot" id="d-f"></div>`);
+  this.id=id;this.editing=false;
+  $('#d-lav',m).value=p.lavanderia_id;$('#d-cb',m).value=p.colore_biglietto||'';
+  const D=this.D;
+  const opts=keep=>{
+   const lis=D.lav===p.lavanderia_id&&p.listino_id&&S.listini.get(p.listino_id)||listinoDi(D.lav);D.lis=lis;
+   const vs=lis?.voci||[];const curName=keep??p.tipo;
+   let html=vs.map(v=>`<option value="${esc(v.id)}">${esc(v.nome)} · ${eur(v.prezzo)}</option>`).join('');
+   const match=vs.find(v=>v.id===p.voce_id&&v.nome===curName)||vs.find(v=>v.nome===curName);
+   if(!match&&curName&&curName!=='Altro')html+=`<option value="__cur">${esc(curName)}</option>`;
+   html+=`<option value="__altro">Altro · prezzo a mano</option>`;
+   const sel=$('#d-vo',m);sel.innerHTML=html;sel.value=match?match.id:(curName&&curName!=='Altro'?'__cur':'__altro');
+   $('#d-lis',m).innerHTML=lis?`Listino applicato: <b>${esc(lis.nome)}</b>`:'';
+  };
+  opts();
+  $('#d-lav',m).onchange=e=>{const keep=$('#d-vo',m).selectedOptions[0]?.textContent.split(' · ')[0];D.lav=e.target.value;opts(keep);const v=(D.lis?.voci||[]).find(x=>x.id===$('#d-vo',m).value);if(v)$('#d-pr',m).value=String(v.prezzo).replace('.',',')};
+  $('#d-vo',m).onchange=e=>{const v=(D.lis?.voci||[]).find(x=>x.id===e.target.value);if(v)$('#d-pr',m).value=String(v.prezzo).replace('.',',');else if(e.target.value==='__altro'){$('#d-pr',m).value='';$('#d-pr',m).focus()}};
+  for(const box of $$('.pbox',m)){
+   const f=box.dataset.f;
+   const go=async fs=>{const list=[...fs].filter(x=>x.type.startsWith('image/'));if(!list.length)return;await addPhotos(this.id,f,list,t=>{$('[data-p]',box).textContent=t});};
+   for(const inp of $$('input[type=file]',box))inp.onchange=e=>{go(e.target.files);e.target.value=''};
+   for(const dz of $$('.drop',box)){dz.ondragover=e=>{e.preventDefault();dz.classList.add('over')};dz.ondragleave=()=>dz.classList.remove('over');dz.ondrop=e=>{e.preventDefault();dz.classList.remove('over');go(e.dataTransfer.files)}}
+   $('[data-g]',box).onclick=async e=>{
+    const cp=S.pezzi.get(this.id);const arr=cp[f]||[];
+    const rm=e.target.closest('[data-rp]');
+    if(rm){if(!this.editing)return;const ph=arr[+rm.dataset.rp];if(!ph)return;
+     if(this.D.rm.has(ph.id)){this.D.rm.delete(ph.id);this.refresh();return}
+     if(!await ask('Eliminare questa foto? Verrà rimossa quando salvi la scheda.','Elimina',true))return;
+     this.D.rm.add(ph.id);this.refresh();return}
+    const im=e.target.closest('[data-ip]');if(im)LB.open(arr,+im.dataset.ip);
+   };
+  }
+  $('#d-f',m).onclick=e=>{const b=e.target.closest('[data-act]');if(b)this.act(b.dataset.act)};
+  this.refresh();
+ },
+ refresh(){
+  if(!this.id||$('#ov').hidden)return;
+  const p=S.pezzi.get(this.id);if(!p){Modal.close();return}
+  const m=$('#ov');
+  $('#d-h',m).innerHTML=`<span class="tag" style="font-size:26px">${esc(p.codice)}</span><div><h2>${tIcon(p.tipo)} ${esc(p.descrizione||p.tipo)}</h2><div class="kv"><span><b>${esc(lavName(p.lavanderia_id))}</b></span>${p.id_lav||p.colore_biglietto?`<span>ID LAV ${dot(p.colore_biglietto)} <b>${esc(p.id_lav)}</b>${p.colore_biglietto?' ('+esc(p.colore_biglietto)+')':''}</span>`:""}<span>Entrato <b>${fmtD(p.data_ingresso)}</b>${p.creato_da&&S.utenti.get(p.creato_da)?` da ${esc(S.utenti.get(p.creato_da).nome)}`:''}</span>${p.data_pronto?`<span>Pronto <b>${fmtD(p.data_pronto)}</b></span>`:''}${p.data_consegna?`<span>Riconsegnato <b>${fmtD(p.data_consegna)}</b></span>`:''}</div></div>${pill(p.stato)}<button class="btn ghost x" data-x aria-label="Chiudi">${ic('i-x')}</button>`;
+  $('[data-x]',m).onclick=()=>Modal.close();
+  for(const box of $$('.pbox',m)){const arr=p[box.dataset.f]||[];box.classList.toggle('full',arr.length>=MAXF);$('[data-c]',box).textContent=arr.length+' / '+MAXF;$('[data-g]',box).innerHTML=arr.map((f,i)=>`<div class="thumb${this.D?.rm?.has(f.id)?' rm':''}"><img data-ip="${i}" loading="lazy" src="${esc(photoSrc(f))}" alt="Foto ${i+1}"><button data-rp="${i}" aria-label="${this.D?.rm?.has(f.id)?'Annulla eliminazione':'Elimina foto'}">${ic(this.D?.rm?.has(f.id)?'i-x':'i-trash')}</button></div>`).join('')}
+  const st=p.stato;
+  $('#d-fs',m).disabled=!this.editing;$('.mod',m)?.classList.toggle('editing',!!this.editing);
+  $('#d-lk',m).innerHTML=this.editing?`${ic('i-pen')}Modalità modifica: cambia i dati e premi Salva in basso.`:`${ic('i-lock')}Scheda bloccata: premi la matita per modificarla.`;
+  if(this.editing){$('#d-f',m).innerHTML=`<span class="sp"></span><button class="btn" data-act="cancel">Annulla</button><button class="btn pri" data-act="save">${ic('i-check')}Salva</button>`;return}
+  $('#d-f',m).innerHTML=`<button class="btn dan adm" data-act="del">${ic('i-trash')}Elimina</button><button class="btn" data-act="edit">${ic('i-pen')}Modifica</button><span class="sp"></span>
+   ${st==='lavorazione'?`<button class="btn" data-act="pronto">${ic('i-check')}Segna pronto</button>`:''}
+   ${st==='pronto'?`<button class="btn" data-act="lavorazione">Torna in lavorazione</button>`:''}
+   ${st!=='consegnato'?`<button class="btn ink" data-act="consegna">${ic('i-truck')}Riconsegnato · chiudi scheda</button>`:`<button class="btn" data-act="riapri">Riapri scheda</button>`}
+`;
+ },
+ fields(){const D=this.D,p=S.pezzi.get(this.id),sv=$('#d-vo').value,v=(D.lis?.voci||[]).find(x=>x.id===sv);const tipo=v?v.nome:sv==='__cur'?p.tipo:'Altro',vid=v?v.id:sv==='__cur'?(p.voce_id||null):null,prezzo=num($('#d-pr').value);return{lavanderia_id:$('#d-lav').value,id_lav:$('#d-il').value.trim(),colore_biglietto:$('#d-cb').value,tipo,voce_id:vid,listino_id:D.lis?.id||p.listino_id||null,descrizione:$('#d-de').value.trim(),marca:$('#d-ma').value.trim(),colore:$('#d-co').value.trim(),data_ingresso:$('#d-di').value||null,data_prevista:$('#d-dp').value||null,note:$('#d-no').value.trim(),lavorazioni:[{voce_id:vid,nome:tipo,prezzo}],totale:prezzo}},
+ async act(a){
+  const p=S.pezzi.get(this.id);if(!p)return;
+  try{
+   if(a==='edit'){this.editing=true;this.refresh();$('#d-de')?.focus()}
+   else if(a==='cancel'){this.open(p.id)}
+   else if(a==='save'){const rm=this.D.rm,gone=[...(p.foto_prima||[]),...(p.foto_dopo||[])].filter(x=>rm.has(x.id));
+    await Store.save('pezzi',{...p,...this.fields(),foto_rimosse:[...rm],foto_prima:(p.foto_prima||[]).filter(x=>!rm.has(x.id)),foto_dopo:(p.foto_dopo||[]).filter(x=>!rm.has(x.id))});
+    this.D.rm=new Set();this.editing=false;this.refresh();toast(gone.length?`Scheda salvata · ${gone.length} foto eliminate`:'Scheda salvata');
+    if(S.assets)for(const x of gone)if(!x.data){try{await S.assets.delete(x.id)}catch(e){}}}
+   else if(a==='pronto'){await Store.save('pezzi',{...p,stato:'pronto',data_pronto:today()});toast('Segnato come pronto')}
+   else if(a==='lavorazione'){await Store.save('pezzi',{...p,stato:'lavorazione',data_pronto:null})}
+   else if(a==='consegna'){if(!await ask(`Confermi la riconsegna del pezzo ${p.codice} a ${lavName(p.lavanderia_id)}? La scheda verrà chiusa.`,'Riconsegnato'))return;await Store.save('pezzi',{...p,stato:'consegnato',data_pronto:p.data_pronto||today(),data_consegna:today()});toast('Scheda chiusa · '+p.codice)}
+   else if(a==='riapri'){await Store.save('pezzi',{...p,stato:'pronto',data_consegna:null});toast('Scheda riaperta')}
+   else if(a==='del'){if(!await ask2(`Eliminare il pezzo ${p.codice}? Verranno rimosse anche le sue foto.`,'il pezzo '+p.codice))return;const ph=[...(p.foto_prima||[]),...(p.foto_dopo||[])];Modal.close();await Store.remove('pezzi',p.id);if(S.assets)for(const f of ph)if(!f.data){try{await S.assets.delete(f.id)}catch(x){}}toast('Pezzo eliminato')}
+  }catch(e){}
+ }
+};
+
+/* Lavanderie */
+V.lavanderie={
+ mount(el){
+  el.innerHTML=`<div class="wrap"><div class="ph"><div><h1>Lavanderie</h1><p>I clienti da cui ricevi i pezzi, con il listino applicato a ciascuno.</p></div><button class="btn pri" id="l-n">${ic('i-plus')}Nuova lavanderia</button></div>
+  <div class="bar"><div class="grow">${ic('i-search')}<input id="l-q" type="search" placeholder="Cerca lavanderia" aria-label="Cerca lavanderia"></div></div><div class="grid" id="l-g"></div></div>`;
+  $('#l-n').onclick=()=>LavModal.open(null);
+  $('#l-q').oninput=()=>this.refresh();
+  $('#l-g').onclick=e=>{const c=e.target.closest('[data-lv]');if(c)LavModal.open(c.dataset.lv)};
+ },
+ refresh(){
+  const q=($('#l-q')?.value||'').toLowerCase();
+  const P=[...S.pezzi.values()];const def=listinoDefault();
+  const ls=[...S.lavanderie.values()].filter(l=>!q||[l.nome,l.referente,l.citta,l.indirizzo].join(' ').toLowerCase().includes(q)).sort((a,b)=>(a.attiva===false)-(b.attiva===false)||a.nome.localeCompare(b.nome));
+  $('#l-g').innerHTML=ls.length?ls.map(l=>{
+   const mine=P.filter(p=>p.lavanderia_id===l.id);const lis=l.listino_id&&S.listini.get(l.listino_id);
+   return `<button class="lcard" data-lv="${esc(l.id)}"${l.attiva===false?' style="opacity:.6"':''}><h3><span class="av">${esc((l.nome||'?').trim().charAt(0).toUpperCase())}</span>${esc(l.nome)}</h3>
+   <div class="ct">${esc([l.referente,l.telefono].filter(Boolean).join(' · ')||'Nessun contatto')}${l.indirizzo?`<br>${esc(l.indirizzo)}`:''}</div>
+   <div>${lis?`<span class="badge">Listino dedicato · ${esc(lis.nome)}</span>`:`<span class="badge def">Listino predefinito${def?' · '+esc(def.nome):''}</span>`}</div>
+   <div class="stats"><span><b>${mine.filter(p=>p.stato==='lavorazione').length}</b> in lavorazione</span><span><b>${mine.filter(p=>p.stato==='pronto').length}</b> pronti</span><span><b>${mine.filter(p=>p.stato==='consegnato').length}</b> consegnati</span></div></button>`}).join(''):`<div class="empty" style="grid-column:1/-1">${S.lavanderie.size?'Nessuna lavanderia trovata.':'Aggiungi la prima lavanderia con il pulsante in alto.'}</div>`;
+ }
+};
+const LavModal={
+ open(id){
+  const l=id?S.lavanderie.get(id):{id:uid(),nome:'',referente:'',telefono:'',email:'',indirizzo:'',piva:'',note:'',listino_id:null,attiva:true,creato_il:nowIso()};
+  if(!l)return;
+  const def=listinoDefault();const P=id?[...S.pezzi.values()].filter(p=>p.lavanderia_id===id):[];
+  const pro=P.filter(p=>p.stato==='pronto').length;
+  const m=Modal.open(`<div class="mhead"><h2>${id?esc(l.nome):'Nuova lavanderia'}</h2><button class="btn ghost x" data-x aria-label="Chiudi">${ic('i-x')}</button></div>
+  <form class="mbody" id="lm" novalidate>${id?`<div class="lock" id="lm-lk"></div>`:''}<fieldset id="lm-fs" class="form"${id?' disabled':''}>
+   <div class="g2"><label>Nome lavanderia<input name="nome" required value="${esc(l.nome)}"></label><label>Referente<input name="referente" value="${esc(l.referente)}"></label></div>
+   <div class="g3"><label>Telefono<input name="telefono" type="tel" value="${esc(l.telefono)}"></label><label>Email<input name="email" type="email" value="${esc(l.email)}"></label><label>Partita IVA<input name="piva" value="${esc(l.piva)}"></label></div>
+   <label>Indirizzo<input name="indirizzo" value="${esc(l.indirizzo)}"></label>
+   <label>Listino prezzi applicato<select name="listino_id"><option value="">Predefinito${def?' · '+esc(def.nome):''}</option>${[...S.listini.values()].filter(x=>!x.predefinito).map(x=>`<option value="${esc(x.id)}">Dedicato · ${esc(x.nome)}</option>`).join('')}</select></label>
+   <label>Note<textarea name="note">${esc(l.note)}</textarea></label></fieldset>
+   ${id?`<div class="stats"><span><b>${P.filter(p=>p.stato==='lavorazione').length}</b> in lavorazione</span><span><b>${pro}</b> pronti</span><span><b>${P.filter(p=>p.stato==='consegnato').length}</b> consegnati</span><span>Fatturato consegnato <b>${eur(P.filter(p=>p.stato==='consegnato').reduce((s,p)=>s+(+p.totale||0),0))}</b></span></div>`:''}
+  </form>
+  <div class="mfoot" id="lm-f"></div>`,'');
+  const foot=ed=>{$('#lm-f',m).innerHTML=ed?`<span class="sp"></span><button class="btn" data-a="${id?'cancel':'close'}">Annulla</button><button class="btn pri" data-a="save">${ic('i-check')}Salva</button>`:`<button class="btn dan adm" data-a="del">${ic('i-trash')}Elimina</button><button class="btn" data-a="edit">${ic('i-pen')}Modifica</button><span class="sp"></span><button class="btn" data-a="pz">Vedi pezzi</button>${pro?`<button class="btn" data-a="dl">${ic('i-truck')}Consegna pronti (${pro})</button>`:''}`;const lk=$('#lm-lk',m);if(lk)lk.innerHTML=ed?`${ic('i-pen')}Modalità modifica: cambia i dati e premi Salva in basso.`:`${ic('i-lock')}Scheda bloccata: premi Modifica (la matita) per cambiarla.`;$('#lm-fs',m).disabled=!ed};
+  foot(!id);
+  m.querySelector('[name=listino_id]').value=l.listino_id&&S.listini.has(l.listino_id)&&!S.listini.get(l.listino_id).predefinito?l.listino_id:'';
+  $$('[data-x]',m).forEach(b=>b.onclick=()=>Modal.close());
+  const f=$('#lm',m);f.onsubmit=e=>{e.preventDefault();save()};
+  const save=async()=>{
+   const fd=Object.fromEntries(new FormData(f));
+   if(!fd.nome.trim()){toast('Il nome è obbligatorio',true);f.nome.focus();return}
+   const o={...(S.lavanderie.get(l.id)||l),...Object.fromEntries(Object.entries(fd).map(([k,v])=>[k,String(v).trim()])),listino_id:fd.listino_id||null};
+   try{await Store.save('lavanderie',o);Modal.close();toast('Lavanderia salvata');if(cur==='nuovo'){V.nuovo.N.lav=o.id;V.nuovo.sig=null;V.nuovo.lavOpts();V.nuovo.upd()}}catch(e){}
+  };
+  $('.mfoot',m).onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+   if(a==='save')save();
+   if(a==='edit'){foot(true);f.nome.focus()}
+   if(a==='cancel'){LavModal.open(id)}
+   if(a==='close')Modal.close();
+   if(a==='pz'){V.pezzi.lav=id;V.pezzi.st='tutti';V.pezzi.q='';Modal.close();location.hash='#pezzi';route(true)}
+   if(a==='dl'){Modal.close();deliverAll(id)}
+   if(a==='del'){if(P.length){toast(`Ci sono ${P.length} pezzi collegati: non si può eliminare`,true);return}if(await ask2(`Eliminare la lavanderia ${l.nome}?`,'la lavanderia '+l.nome)){Modal.close();await Store.remove('lavanderie',id).catch(()=>{});toast('Lavanderia eliminata')}}
+  };
+  if(!id)setTimeout(()=>f.nome.focus(),30);
+ }
+};
+
+/* Listini */
+V.listini={sel:null,draft:null,dirty:false,
+ mount(el){
+  el.innerHTML=`<div class="wrap"><div class="ph"><div><h1>Listini prezzi</h1><p>Un listino predefinito vale per tutte le lavanderie; quelli dedicati si abbinano dalla scheda della lavanderia.</p></div><button class="btn pri" id="ls-n">${ic('i-plus')}Nuovo listino</button></div>
+  <div class="lsl"><div class="list" id="ls-l"></div><div id="ls-e"></div></div></div>`;
+  $('#ls-n').onclick=async()=>{
+   if(this.dirty&&!await ask('Ci sono modifiche non salvate. Le scarti?','Scarta',true))return;
+   const def=listinoDefault();if(!def){this.create();return}
+   const m=Modal.open(`<div class="mhead"><h2>Nuovo listino</h2><button class="btn ghost x" data-x aria-label="Chiudi">${ic('i-x')}</button></div>
+   <div class="mbody"><p class="up" style="margin:0">Come vuoi partire?</p>
+    <button class="lsi" data-c="copy"><b>${ic('i-copy')} Copia del ${esc(def.nome)}</b><span>Tutte le ${(def.voci||[]).length} voci con i loro prezzi, da modificare</span></button>
+    <button class="lsi" data-c="empty"><b>${ic('i-plus')} Listino vuoto</b><span>Inserisci le voci da zero</span></button></div>`,'sm');
+   m.onclick=e=>{if(e.target.closest('[data-x]')){Modal.close();return}const b=e.target.closest('[data-c]');if(!b)return;Modal.close();b.dataset.c==='copy'?this.copyFrom(def):this.create()};
+  };
+  $('#ls-l').onclick=async e=>{const b=e.target.closest('[data-ls]');if(!b)return;if(this.dirty&&!await ask('Ci sono modifiche non salvate. Le scarti?','Scarta',true))return;this.select(b.dataset.ls)};
+  this.dirty=false;this.draft=null;
+ },
+ refresh(){
+  const all=[...S.listini.values()].sort((a,b)=>(b.predefinito?1:0)-(a.predefinito?1:0)||a.nome.localeCompare(b.nome));
+  const def=listinoDefault();
+  if(!this.sel||(!S.listini.has(this.sel)&&!this.draft?.nuovo))this.sel=def?.id||null;
+  $('#ls-l').innerHTML=all.map(l=>{const n=l.id===def?.id?[...S.lavanderie.values()].filter(x=>!x.listino_id||!S.listini.has(x.listino_id)||x.listino_id===l.id).length:[...S.lavanderie.values()].filter(x=>x.listino_id===l.id).length;
+   return `<button class="lsi${l.id===this.sel?' on':''}" data-ls="${esc(l.id)}"><b>${esc(l.nome)}</b><span>${l.id===def?.id?'<span class="badge def">Predefinito</span> ':''}${(l.voci||[]).length} voci · ${n} ${n===1?'lavanderia':'lavanderie'}</span></button>`}).join('')||`<div class="empty">Nessun listino. Crea il listino predefinito per iniziare.</div>`;
+  if(!this.dirty&&!this.draft?.nuovo)this.edit();
+ },
+ select(id){this.sel=id;this.dirty=false;this.draft=null;this.refresh()},
+ create(){
+  const first=!S.listini.size;
+  this.draft={id:uid(),nome:first?'Listino base':'Nuovo listino',predefinito:first,voci:[{id:uid(),categoria:'Calzature',nome:'Scarpe',prezzo:0}],note:'',creato_il:nowIso(),nuovo:true};
+  this.sel=this.draft.id;this.dirty=true;this.refresh();this.edit(true);
+ },
+ copyFrom(src){
+  this.draft={...JSON.parse(JSON.stringify(src)),_assign:[],id:uid(),nome:src.nome+' (copia)',predefinito:false,nuovo:true,creato_il:nowIso(),voci:(src.voci||[]).map(v=>({...v,id:uid()}))};
+  this.sel=this.draft.id;this.dirty=true;this.refresh();this.edit(true);setTimeout(()=>{const n=$('#le-n');if(n){n.focus();n.select()}},30);
+ },
+ edit(force){
+  const box=$('#ls-e');if(!box)return;
+  if(!force||!this.draft){const l=S.listini.get(this.sel);if(!l){box.innerHTML=S.listini.size?'':`<div class="panel"><h3>Inizia dal listino predefinito</h3><p class="up" style="margin:0">Elenca le lavorazioni che fai (pulizia, tintura, risuolatura…) con il prezzo. Potrai poi duplicarlo per fare listini dedicati.</p><div><button class="btn pri" id="ls-c">${ic('i-plus')}Crea listino predefinito</button></div></div>`;const c=$('#ls-c');if(c)c.onclick=()=>this.create();return}this.draft=JSON.parse(JSON.stringify(l))}
+  const d=this.draft;const def=listinoDefault();
+  if(!d._assign)d._assign=[...S.lavanderie.values()].filter(x=>x.listino_id===d.id).map(x=>x.id);const isDef=d.predefinito||(!d.nuovo&&d.id===def?.id);
+  const users=[...S.lavanderie.values()].filter(x=>x.listino_id===d.id);
+  box.innerHTML=`<div class="panel">
+   <div class="g2"><label>Nome del listino<input id="le-n" value="${esc(d.nome)}"></label>
+   <label style="align-content:end"><span style="display:flex;gap:10px;align-items:center;min-height:46px;color:var(--ink)"><input type="checkbox" id="le-d" style="width:22px;min-height:22px" ${isDef?'checked disabled':''}> Listino predefinito</span></label></div>
+   ${!isDef?`<div class="form" style="gap:8px"><b class="f">Lavanderie abbinate</b><div class="up">Tocca una lavanderia per abbinarle questo listino; l'abbinamento si applica quando salvi.</div><div class="chips" id="le-lv">${[...S.lavanderie.values()].sort((a,b)=>a.nome.localeCompare(b.nome)).map(lv=>{const oth=lv.listino_id&&lv.listino_id!==d.id&&S.listini.get(lv.listino_id);return `<button type="button" class="chip${d._assign.includes(lv.id)?' on':''}" data-lv="${esc(lv.id)}">${d._assign.includes(lv.id)?ic('i-check'):''}${esc(lv.nome)}${oth&&!d._assign.includes(lv.id)?` <small>ora: ${esc(oth.nome)}</small>`:''}</button>`}).join('')||'<span class="up">Nessuna lavanderia in archivio.</span>'}</div></div>`:'<div class="up">Si applica a tutte le lavanderie senza un listino dedicato.</div>'}
+   <div class="vt"><div class="vr vh"><span>Categoria</span><span>Lavorazione</span><span>Prezzo €</span><span></span></div><div class="vt" id="le-v"></div></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="le-a">${ic('i-plus')}Aggiungi voce</button></div>
+   <label>Note<input id="le-no" value="${esc(d.note||'')}" placeholder="es. prezzi IVA esclusa"></label>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;border-top:1.5px solid var(--line);padding-top:16px">${d.nuovo?'':`<button class="btn dan adm" id="le-x">${ic('i-trash')}Elimina</button><button class="btn" id="le-c">${ic('i-copy')}Duplica come dedicato</button>`}<span style="flex:1"></span>${this.dirty?`<button class="btn" id="le-u">Annulla modifiche</button>`:''}<button class="btn pri" id="le-s">${ic('i-check')}Salva listino</button></div>
+  </div>`;
+  const cats=[...new Set(['Calzature','Borse, trolley e zaini','Bimbo','Altro',...[...S.listini.values()].flatMap(x=>(x.voci||[]).map(v=>v.categoria||'Generale'))])];
+  const drawV=()=>{$('#le-v').innerHTML=d.voci.map((v,i)=>`<div class="vr"><select class="vc" data-i="${i}" data-k="categoria" aria-label="Categoria">${[...new Set([...cats,v.categoria||'Generale'])].map(c=>`<option${c===(v.categoria||'Generale')?' selected':''}>${esc(c)}</option>`).join('')}</select><input data-i="${i}" data-k="nome" value="${esc(v.nome)}" aria-label="Lavorazione"><input data-i="${i}" data-k="prezzo" inputmode="decimal" value="${esc(String(v.prezzo??'').replace('.',','))}" aria-label="Prezzo"><button class="iconbtn" data-rm="${i}" aria-label="Rimuovi voce">${ic('i-trash')}</button></div>`).join('')||'<div class="up">Nessuna voce.</div>'};
+  drawV();
+  const dirty=()=>{if(!this.dirty){this.dirty=true;const s=$('#le-s');if(s&&!$('#le-u'))s.insertAdjacentHTML('beforebegin',`<button class="btn" id="le-u">Annulla modifiche</button>`);bindU()}};
+  const bindU=()=>{const u=$('#le-u');if(u)u.onclick=()=>{if(d.nuovo){this.draft=null;this.sel=null}this.dirty=false;this.draft=null;this.refresh()}};bindU();
+  $('#le-v').oninput=$('#le-v').onchange=e=>{const t=e.target;if(t.dataset.k){d.voci[+t.dataset.i][t.dataset.k]=t.dataset.k==='prezzo'?num(t.value):t.value;dirty()}};
+  $('#le-v').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){d.voci.splice(+b.dataset.rm,1);drawV();dirty()}};
+  $('#le-a').onclick=()=>{const last=d.voci[d.voci.length-1];d.voci.push({id:uid(),categoria:last?.categoria||'Generale',nome:'',prezzo:0});drawV();dirty();const ins=$$('#le-v input[data-k="nome"]');ins[ins.length-1]?.focus()};
+  $('#le-n').oninput=e=>{d.nome=e.target.value;dirty()};
+  $('#le-no').oninput=e=>{d.note=e.target.value;dirty()};
+  const cb=$('#le-d');if(!cb.disabled)cb.onchange=e=>{d.predefinito=e.target.checked;dirty()};
+  $('#le-s').onclick=()=>this.save();
+  const x=$('#le-x');if(x)x.onclick=()=>this.del();
+  const c=$('#le-c');if(c)c.onclick=()=>this.copyFrom(d);
+  const lvb=$('#le-lv');if(lvb)lvb.onclick=e=>{const b=e.target.closest('[data-lv]');if(!b)return;const i=d._assign.indexOf(b.dataset.lv);if(i>=0)d._assign.splice(i,1);else d._assign.push(b.dataset.lv);dirty();this.edit(true)};
+ },
+ async save(){
+  const d=this.draft;if(!d)return;
+  if(!d.nome.trim()){toast('Dai un nome al listino',true);return}
+  const o={...d,nome:d.nome.trim(),voci:d.voci.filter(v=>String(v.nome).trim()).map(v=>({id:v.id||uid(),categoria:v.categoria||'Generale',nome:String(v.nome).trim(),prezzo:num(v.prezzo)}))};
+  delete o.nuovo;const assign=o._assign;delete o._assign;
+  const prevDef=listinoDefault();
+  if(!S.listini.size)o.predefinito=true;
+  try{
+   if(o.predefinito)for(const l of S.listini.values())if(l.id!==o.id&&l.predefinito)await Store.save('listini',{...l,predefinito:false});
+   if(!o.predefinito&&prevDef?.id===o.id)o.predefinito=true;
+   await Store.save('listini',o);
+   if(o.predefinito){for(const lv of S.lavanderie.values())if(lv.listino_id===o.id)await Store.save('lavanderie',{...lv,listino_id:null})}
+   else if(assign)for(const lv of [...S.lavanderie.values()]){const want=assign.includes(lv.id);if(want&&lv.listino_id!==o.id)await Store.save('lavanderie',{...lv,listino_id:o.id});else if(!want&&lv.listino_id===o.id)await Store.save('lavanderie',{...lv,listino_id:null})}
+   this.dirty=false;this.draft=null;this.sel=o.id;this.refresh();toast('Listino salvato');
+  }catch(e){}
+ },
+ async del(){
+  const d=this.draft;const l=S.listini.get(d.id);if(!l)return;
+  if(l.predefinito||listinoDefault()?.id===l.id){if(S.listini.size>1){toast('Prima rendi predefinito un altro listino',true);return}}
+  const us=[...S.lavanderie.values()].filter(x=>x.listino_id===l.id);
+  if(!await ask(`Eliminare il listino “${l.nome}”?${us.length?` ${us.length} lavanderie torneranno al listino predefinito.`:''} I prezzi già registrati sui pezzi restano invariati.`,'Elimina',true))return;
+  if(!await ask(`Ultima conferma: l'eliminazione del listino “${l.nome}” è definitiva. Procedo?`,'Sì, elimina definitivamente',true))return;
+  for(const lv of us)await Store.save('lavanderie',{...lv,listino_id:null});
+  await Store.remove('listini',l.id).catch(()=>{});this.select(null);toast('Listino eliminato');
+ }
+};
+
+/* Dati e backup */
+const SQL=`-- Schema portabile (MySQL / SQLite)
+CREATE TABLE utenti (
+  id VARCHAR(32) PRIMARY KEY,
+  nome VARCHAR(120) NOT NULL,
+  email VARCHAR(160) NOT NULL UNIQUE,          -- nome utente
+  ruolo ENUM('admin','operatore') NOT NULL,
+  attivo BOOLEAN NOT NULL DEFAULT 1,
+  salt VARCHAR(64) NOT NULL,
+  hash CHAR(64) NOT NULL                        -- PBKDF2-SHA256, 150000 iterazioni
+);
+CREATE TABLE colori_biglietto (
+  nome VARCHAR(40) PRIMARY KEY,
+  hex CHAR(7) NOT NULL
+);
+CREATE TABLE listini (
+  id VARCHAR(32) PRIMARY KEY,
+  nome VARCHAR(120) NOT NULL,
+  predefinito BOOLEAN NOT NULL DEFAULT 0,
+  note TEXT
+);
+CREATE TABLE listino_voci (
+  id VARCHAR(32) PRIMARY KEY,
+  listino_id VARCHAR(32) NOT NULL REFERENCES listini(id),
+  categoria VARCHAR(40),
+  nome VARCHAR(160) NOT NULL,
+  prezzo DECIMAL(10,2) NOT NULL
+);
+CREATE TABLE lavanderie (
+  id VARCHAR(32) PRIMARY KEY,
+  nome VARCHAR(160) NOT NULL,
+  referente VARCHAR(120), telefono VARCHAR(40), email VARCHAR(160),
+  piva VARCHAR(20), indirizzo VARCHAR(255), note TEXT,
+  listino_id VARCHAR(32) NULL REFERENCES listini(id), -- NULL = predefinito
+  attiva BOOLEAN NOT NULL DEFAULT 1
+);
+CREATE TABLE pezzi (
+  id VARCHAR(32) PRIMARY KEY,
+  codice VARCHAR(12) NOT NULL UNIQUE,          -- es. 26-0014
+  id_lav VARCHAR(40) NULL,                      -- numero sul biglietto della lavanderia
+  colore_biglietto VARCHAR(40) NULL,            -- nome del colore (tabella colori_biglietto)
+  lavanderia_id VARCHAR(32) NOT NULL REFERENCES lavanderie(id),
+  listino_id VARCHAR(32) NULL REFERENCES listini(id),
+  tipo VARCHAR(30), descrizione VARCHAR(255), marca VARCHAR(80), colore VARCHAR(60),
+  stato ENUM('lavorazione','pronto','consegnato') NOT NULL,
+  data_ingresso DATE, data_prevista DATE, data_pronto DATE, data_consegna DATE,
+  totale DECIMAL(10,2), note TEXT, creato_da VARCHAR(32) NULL REFERENCES utenti(id),
+  archiviato BOOLEAN NOT NULL DEFAULT 0, archiviato_il DATETIME NULL
+);
+CREATE TABLE pezzo_lavorazioni (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  pezzo_id VARCHAR(32) NOT NULL REFERENCES pezzi(id),
+  voce_id VARCHAR(32) NULL, nome VARCHAR(160), prezzo DECIMAL(10,2)
+);
+CREATE TABLE pezzo_foto (
+  id VARCHAR(64) PRIMARY KEY,
+  pezzo_id VARCHAR(32) NOT NULL REFERENCES pezzi(id),
+  fase ENUM('prima','dopo') NOT NULL,
+  file VARCHAR(255), creato_il DATETIME
+);`;
+function exportObj(){return{app:'rinnova',versione:1,esportato_il:nowIso(),lavanderie:[...S.lavanderie.values()],listini:[...S.listini.values()],pezzi:[...S.pezzi.values()],contatori:S.meta.contatori||{},impostazioni:S.meta.imp||{}}}
+function csvPezzi(){
+ const h=['codice','id_lav','colore_biglietto','stato','lavanderia','tipo','descrizione','marca','colore','lavorazioni','totale','data_ingresso','data_prevista','data_pronto','data_consegna','note'];
+ const q=v=>{const s=String(v??'');return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+ return '﻿'+[h.join(';'),...sortPez([...S.pezzi.values()]).map(p=>[p.codice,p.id_lav,p.colore_biglietto,STATI[p.stato]?.[0],lavName(p.lavanderia_id),p.tipo,p.descrizione,p.marca,p.colore,(p.lavorazioni||[]).map(r=>r.nome+' '+String(r.prezzo).replace('.',',')).join(' | '),String(p.totale??0).replace('.',','),p.data_ingresso,p.data_prevista,p.data_pronto,p.data_consegna,p.note].map(q).join(';'))].join('\n');
+}
+async function saveFile(name,data){
+ try{const u=URL.createObjectURL(new Blob([data],{type:name.endsWith('.csv')?'text/csv;charset=utf-8':'application/json'}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('File scaricato')}
+ catch(e){toast('Download non riuscito',true)}
+}
+V.dati={
+ anni(){
+  const box=$('#x-anni');if(!box)return;
+  const P=[...S.pezzi.values()];const att=annoAttivo();
+  const yOf=p=>{const m=/^(\d{2})-/.exec(p.codice||'');return m?2000+(+m[1]):+(String(p.data_ingresso||'').slice(0,4))||att};
+  const years=[...new Set([...P.map(yOf),att])].sort((a,b)=>b-a);
+  box.innerHTML=`<div class="up" style="margin-bottom:10px">Anno attivo per i nuovi codici: <b>${att}</b> · prossimo codice <b>${esc(nextCode().code)}</b></div><div class="list">`+years.map(y=>{
+   const ps=P.filter(p=>yOf(p)===y);const arch=ps.filter(p=>p.archiviato).length,del=ps.filter(p=>!p.archiviato&&p.stato==='consegnato').length,open=ps.filter(inCasa).length;
+   const btn=y===att?`<button class="btn ink" data-close="${y}">${ic('i-check')}Chiudi il ${y} e passa al ${y+1}</button>`:del?`<button class="btn" data-close="${y}">Archivia ${del} consegnati</button>`:'';
+   return `<div class="row" style="cursor:default"><span class="tag">${y}</span><span><div class="t">Anno ${y}${y===att?' · attivo':''}</div><div class="s"><span>${ps.length} pezzi</span><span>${open} in laboratorio</span><span>${del} consegnati</span><span>${arch} archiviati</span></div></span><span class="r">${btn}${arch?`<button class="btn ghost" data-unarch="${y}">Ripristina archiviati</button>`:''}</span></div>`}).join('')+`</div>`;
+  box.onclick=async e=>{
+   const c=e.target.closest('[data-close]'),u=e.target.closest('[data-unarch]');
+   if(c){const y=+c.dataset.close;const ps=P.filter(p=>yOf(p)===y&&!p.archiviato&&p.stato==='consegnato');const open=P.filter(p=>yOf(p)===y&&inCasa(p)).length;const sw=y===annoAttivo();
+    if(!await ask(`${sw?`Chiudere l'anno ${y}? `:''}Verranno archiviati ${ps.length} pezzi riconsegnati del ${y}${open?` (i ${open} ancora in laboratorio restano attivi)`:''}.${sw?` I nuovi ingressi avranno codici ${String(y+1).slice(2)}-0001, ${String(y+1).slice(2)}-0002…`:''} Prima conviene scaricare il backup completo.`,sw?`Chiudi il ${y}`:'Archivia'))return;
+    if(S.dl&&await ask('Vuoi scaricare ora il backup completo prima di procedere?','Scarica backup')){await saveFile(`rinnova-backup-${y}-${today()}.json`,JSON.stringify(exportObj(),null,1))}
+    let k=0;for(const p of ps){const cur=S.pezzi.get(p.id);if(cur){try{await Store.save('pezzi',{...cur,archiviato:true,archiviato_il:nowIso()});k++}catch(x){}}}
+    if(sw){try{await Store.setMeta('anno_attivo',y+1)}catch(x){toast('Non sono riuscito a cambiare anno',true)}}
+    toast(`${sw?`Anno ${y} chiuso: `:""}${k} ${k===1?"pezzo archiviato":"pezzi archiviati"}`);this.anni();}
+   if(u){const y=+u.dataset.unarch;if(!await ask(`Riportare tra i pezzi consegnati gli archiviati del ${y}?`,'Ripristina'))return;for(const p of P.filter(p=>yOf(p)===y&&p.archiviato)){const cur=S.pezzi.get(p.id);if(cur){const o={...cur};delete o.archiviato;delete o.archiviato_il;try{await Store.save('pezzi',o)}catch(x){}}}toast('Pezzi ripristinati');this.anni()}
+  };
+ },
+ refresh(){this.anni()},
+ mount(el){
+  const P=[...S.pezzi.values()];const nf=P.reduce((s,p)=>s+(p.foto_prima?.length||0)+(p.foto_dopo?.length||0),0);
+  el.innerHTML=`<div class="wrap"><div class="ph"><div><h1>Dati e backup</h1><p>${'L\'archivio è nel database MySQL del sito e si aggiorna su tutti i dispositivi da cui apri l\'app.'}</p></div></div>
+  <div class="figs" style="margin:0 0 26px">${[[S.lavanderie.size,'Lavanderie'],[S.listini.size,'Listini'],[P.length,'Pezzi registrati'],[nf,'Foto']].map(([v,l])=>`<div class="fig" style="background:var(--soft);border:1.5px solid var(--line)"><b>${v}</b><span style="color:var(--mut)">${l}</span></div>`).join('')}</div>
+  <div class="dg">
+   <div class="panel"><h3>${ic('i-down')}Esporta</h3><p class="up" style="margin:0">Il backup JSON contiene tutto l'archivio ed è il formato da usare per passare alla futura app Windows o al sito con MySQL. Il CSV si apre in Excel.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" id="x-j">${ic('i-down')}Backup completo .json</button><button class="btn" id="x-c">${ic('i-down')}Pezzi in Excel .csv</button><button class="btn" id="x-cp">${ic('i-copy')}Copia JSON</button></div>
+    <p class="up" style="margin:0">Le foto restano sul server, nella cartella dati/foto: per un backup completo scarica anche quella da cPanel.</p></div>
+   <div class="panel"><h3>${ic('i-up')}Importa backup</h3><p class="up" style="margin:0">Carica un file .json esportato da quest'app. I record con lo stesso identificativo vengono aggiornati, gli altri aggiunti.</p>
+    <label class="btn" style="display:inline-flex;width:max-content">${ic('i-up')}Scegli file .json<input type="file" id="x-i" accept=".json,application/json" class="sr"></label><div class="up" id="x-ip"></div></div>
+  </div>
+  <div class="panel" style="margin-top:22px"><h3>${ic('i-cal')}Chiusura anno</h3><p class="up" style="margin:0">Archivia i pezzi già riconsegnati di un anno e fai ripartire la numerazione dei codici con l'anno nuovo (per esempio da 27-0001). I pezzi ancora in laboratorio restano attivi con il loro codice. I pezzi archiviati non si cancellano: li ritrovi in Pezzi e ricerca, filtro “Archivio anni chiusi”.</p><div id="x-anni"></div></div>
+</div>`;
+  this.anni();
+  $('#x-j').onclick=()=>saveFile(`rinnova-backup-${today()}.json`,JSON.stringify(exportObj(),null,1));
+  $('#x-c').onclick=()=>saveFile(`rinnova-pezzi-${today()}.csv`,csvPezzi());
+  const cp=async t=>{try{await navigator.clipboard.writeText(t);toast('Copiato negli appunti')}catch(e){toast('Copia non consentita da questo browser',true)}};
+  $('#x-cp').onclick=()=>cp(JSON.stringify(exportObj()));
+  $('#x-i').onchange=async e=>{
+   const f=e.target.files[0];e.target.value='';if(!f)return;
+   let j;try{j=JSON.parse(await f.text())}catch(x){toast('File non valido',true);return}
+   const n=['lavanderie','listini','pezzi'].reduce((s,c)=>s+(Array.isArray(j[c])?j[c].length:0),0);
+   if(!n){toast('Il file non contiene dati di Rinnova',true);return}
+   if(!await ask(`Importare ${n} record (${['lavanderie','listini','pezzi'].map(c=>(j[c]||[]).length+' '+c).join(', ')})?`,'Importa'))return;
+   $('#x-ip').textContent='Importazione in corso…';
+   let k=0;try{const r=await api('importa',{method:'POST',body:j});k=r.importati;Store.since=null;await Store.sync()}catch(x){$('#x-ip').textContent='Importazione non riuscita: '+x.message;return}
+   $('#x-ip').textContent=`Importazione completata: ${k} record. Le foto non vengono importate dal file.`;toast('Importazione completata');
+  };
+ }
+};
+
+/* Accesso e utenti */
+const mail=v=>String(v||'').trim().toLowerCase();
+const okMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+const Auth={me:null,shown:null,kind:'login',err:'',
+ admin(){return this.me?.ruolo==='admin'},
+ expired(){if(!this.me)return;this.me=null;Store.stop();Modal.close();cur=null;$('#view').innerHTML='';this.kind='login';this.shown=null;this.gate();toast('Sessione scaduta: accedi di nuovo',true)},
+ async logout(){try{await api('logout',{method:'POST',body:{}})}catch(e){}this.me=null;Store.stop();Modal.close();cur=null;$('#view').innerHTML='';this.kind='login';this.shown=null;this.gate()},
+ gate(){
+  if(!this.me){document.body.classList.remove('op');$('#who').hidden=true;this.paint(this.kind);return false}
+  if(!COLS.every(c=>S.ready[c])){this.paint('wait');return false}
+  $('#auth').hidden=true;this.shown=null;document.body.classList.toggle('op',!this.admin());this.who();return true;
+ },
+ async entra(u){this.me=u;this.paint('wait');try{await Store.start()}catch(e){toast(e.message,true)}route(true)},
+ who(){const w=$('#who');w.hidden=false;w.innerHTML=`<span class="av">${esc((this.me.nome||this.me.email).charAt(0).toUpperCase())}</span><span style="min-width:0"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(this.me.nome||this.me.email)}</b><small style="color:#8fa6bd">${this.admin()?'Amministratore':'Operatore'}</small></span><button id="lo" title="Esci" aria-label="Esci">${ic('i-out')}</button>`;$('#lo').onclick=()=>this.logout()},
+ paint(kind){
+  const a=$('#auth');a.hidden=false;if(this.shown===kind)return;this.shown=kind;
+  const brand=`<div class="brand"><svg class="logo"><use href="#logo"/></svg><div><b>Rinnova</b><small>Laboratorio lavorazioni</small></div></div>`;
+  if(kind==='wait'){a.innerHTML=`<div class="card">${brand}<div class="load" style="padding:20px 0"><span class="spin"></span>Apertura dell'archivio…</div></div>`;return}
+  if(kind==='errore'){a.innerHTML=`<div class="card">${brand}<h2>Archivio non raggiungibile</h2><p class="up" style="margin:0">${esc(this.err)}</p><button class="btn pri" onclick="location.reload()">Riprova</button></div>`;return}
+  if(kind==='setup'){
+   a.innerHTML=`<form class="card" id="au-f" novalidate>${brand}<div><h2>Crea l'amministratore</h2><p class="up" style="margin:4px 0 0">Primo accesso: crea l'utente principale. Gli altri utenti li aggiungerai da Impostazioni.</p></div>
+   <label>Nome<input name="nome" autocomplete="name"></label><label>Indirizzo email (sarà il nome utente)<input name="email" type="email" autocomplete="username"></label>
+   <label>Password (almeno 6 caratteri)<input name="pw" type="password" autocomplete="new-password"></label><label>Ripeti la password<input name="pw2" type="password" autocomplete="new-password"></label>
+   <button class="btn pri" type="submit">${ic('i-check')}Crea e accedi</button><div class="up" id="au-e" role="alert"></div></form>`;
+   $('#au-f').onsubmit=async e=>{e.preventDefault();const f=e.target,er=$('#au-e');const em=mail(f.email.value);
+    if(!f.nome.value.trim()||!okMail(em)){er.textContent='Inserisci nome e un indirizzo email valido.';return}
+    if(f.pw.value.length<6||f.pw.value!==f.pw2.value){er.textContent='Le password non coincidono o sono troppo corte.';return}
+    try{const r=await api('setup',{method:'POST',body:{nome:f.nome.value.trim(),email:em,password:f.pw.value}});this.entra(r.utente)}catch(x){er.textContent=x.message;if(x.status===403){this.kind='login';this.shown=null;this.gate()}}};
+   return;
+  }
+  a.innerHTML=`<form class="card" id="au-f" novalidate>${brand}<div><h2>Accedi</h2></div>
+  <label>Email<input name="email" type="email" autocomplete="username"></label><label>Password<input name="pw" type="password" autocomplete="current-password"></label>
+  <label style="display:flex;flex-direction:row;align-items:center;gap:10px;color:var(--ink)"><input name="rem" type="checkbox" checked style="width:22px;min-height:22px">Ricordami su questo dispositivo</label>
+  <button class="btn pri" type="submit">Entra</button><div class="up" id="au-e" role="alert"></div><div class="up">Password dimenticata? Chiedi all'amministratore di reimpostarla.</div></form>`;
+  setTimeout(()=>$('#au-f [name=email]')?.focus(),30);
+  $('#au-f').onsubmit=async e=>{e.preventDefault();const f=e.target,er=$('#au-e'),b=$('button[type=submit]',f);er.textContent='';b.disabled=true;
+   try{const r=await api('login',{method:'POST',body:{email:mail(f.email.value),password:f.pw.value,ricorda:f.rem.checked}});this.entra(r.utente)}
+   catch(x){er.textContent=x.message;f.pw.value=''}finally{b.disabled=false}};
+ }
+};
+V.impostazioni={
+ mount(el){
+  el.innerHTML=`<div class="wrap"><div class="ph"><div><h1>Impostazioni</h1><p>Il tuo account e gli utenti che possono accedere all'app.</p></div></div>
+  <div class="dg"><div class="panel"><h3>${ic('i-user')}Il mio account</h3><div id="im-me"></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="im-pw">Cambia la mia password</button><button class="btn" id="im-lo">${ic('i-out')}Esci</button></div></div>
+  <div class="panel adm"><h3>Ruoli</h3><p class="up" style="margin:0"><b>Amministratore</b>: tutto, compresi utenti, eliminazioni, backup e chiusura anno.<br><b>Operatore</b>: ingressi, schede, foto, consegne, lavanderie e listini, ma senza eliminare nulla e senza accesso a Dati e backup.</p></div></div>
+  <div class="panel adm" style="margin-top:22px"><h3>Colori dei biglietti</h3><p class="up" style="margin:0">I colori dei biglietti che le lavanderie attaccano ai pezzi: compaiono nell'ingresso accanto all'ID LAV.</p><div class="vt" id="im-c"></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="im-ca">${ic('i-plus')}Aggiungi colore</button><span style="flex:1"></span><button class="btn pri" id="im-cs">${ic('i-check')}Salva colori</button></div></div>
+  <div class="panel adm" style="margin-top:22px"><h3 style="justify-content:space-between;flex-wrap:wrap">Utenti<button class="btn pri" id="im-n">${ic('i-plus')}Nuovo utente</button></h3><div class="list" id="im-l"></div></div></div>`;
+  $('#im-pw').onclick=()=>UserModal.open(Auth.me.id,true);
+  $('#im-lo').onclick=()=>Auth.logout();
+  $('#im-n').onclick=()=>UserModal.open(null);
+  $('#im-l').onclick=e=>{const b=e.target.closest('[data-u]');if(b)UserModal.open(b.dataset.u)};
+  this.cdirty=false;this.cd=null;
+  const box=$('#im-c');
+  box.oninput=e=>{const t=e.target,i=+t.dataset.i;if(!this.cd||isNaN(i))return;this.cd[i][t.dataset.k]=t.value;this.cdirty=true};
+  box.onclick=e=>{const b=e.target.closest('[data-rc]');if(!b)return;this.cd.splice(+b.dataset.rc,1);this.cdirty=true;this.drawC()};
+  $('#im-ca').onclick=()=>{this.cd.push({nome:'',hex:'#888888'});this.cdirty=true;this.drawC();const ins=$$('#im-c input[data-k=nome]');ins[ins.length-1]?.focus()};
+  $('#im-cs').onclick=async()=>{const cs=this.cd.map(c=>({nome:String(c.nome).trim(),hex:HEX.test(c.hex)?c.hex:'#888888'})).filter(c=>c.nome);
+   if(new Set(cs.map(c=>c.nome.toLowerCase())).size!==cs.length){toast('Ci sono due colori con lo stesso nome',true);return}
+   try{await Store.setImp({colori_biglietto:cs});this.cdirty=false;this.cd=null;this.refresh();toast('Colori salvati')}catch(x){toast('Salvataggio non riuscito',true)}};
+ },
+ drawC(){$('#im-c').innerHTML=this.cd.map((c,i)=>`<div class="cr"><input type="color" data-i="${i}" data-k="hex" value="${HEX.test(c.hex)?c.hex:'#888888'}" aria-label="Colore"><input data-i="${i}" data-k="nome" value="${esc(c.nome)}" placeholder="Nome colore" aria-label="Nome colore"><button class="iconbtn" data-rc="${i}" aria-label="Rimuovi colore">${ic('i-trash')}</button></div>`).join('')||'<div class="up">Nessun colore.</div>'},
+ refresh(){
+  const me=Auth.me;if(!me)return;
+  if(!this.cdirty&&$('#im-c')){this.cd=colori().map(c=>({...c}));this.drawC()}
+  $('#im-me').innerHTML=`<div class="kv"><span>Nome <b>${esc(me.nome)}</b></span><span>Email <b>${esc(me.email)}</b></span><span>Ruolo <b>${me.ruolo==='admin'?'Amministratore':'Operatore'}</b></span></div>`;
+  const us=[...S.utenti.values()].sort((a,b)=>(a.attivo===false)-(b.attivo===false)||String(a.nome).localeCompare(b.nome));
+  $('#im-l').innerHTML=us.map(u=>`<button class="row" data-u="${esc(u.id)}"${u.attivo===false?' style="opacity:.6"':''}><span class="av" style="width:42px;height:42px;border-radius:12px;background:var(--sky2);display:grid;place-items:center;font:700 18px Outfit,sans-serif">${esc((u.nome||u.email).charAt(0).toUpperCase())}</span><span><div class="t">${esc(u.nome)}${u.id===me.id?' (tu)':''}</div><div class="s"><span>${esc(u.email)}</span></div></span><span class="r"><span class="pill ${u.ruolo==='admin'?'st-pro':'st-lav'}">${u.ruolo==='admin'?'Amministratore':'Operatore'}</span>${u.attivo===false?'<span class="pill st-con">Disattivato</span>':''}</span></button>`).join('');
+ }
+};
+const UserModal={
+ open(id,pwOnly){
+  const u=id?S.utenti.get(id):{id:null,nome:'',email:'',ruolo:'operatore',attivo:true};if(!u)return;
+  const self=Auth.me&&u.id===Auth.me.id;
+  const m=Modal.open(`<div class="mhead"><h2>${pwOnly?'Cambia la mia password':id?esc(u.nome):'Nuovo utente'}</h2><button class="btn ghost x" data-x aria-label="Chiudi">${ic('i-x')}</button></div>
+  <form class="mbody" id="um" novalidate>
+   ${pwOnly?'':`<div class="g2"><label>Nome<input name="nome" value="${esc(u.nome)}"></label><label>Email (nome utente)<input name="email" type="email" value="${esc(u.email)}"></label></div>
+   <div class="g2"><label>Ruolo<select name="ruolo"${self?' disabled':''}><option value="operatore">Operatore</option><option value="admin">Amministratore</option></select></label>
+   <label>Stato<select name="attivo"${self?' disabled':''}><option value="1">Attivo</option><option value="0">Disattivato</option></select></label></div>`}
+   <div class="g2"><label>${id?'Nuova password':'Password'}${id&&!pwOnly?' (lascia vuoto per non cambiarla)':''}<input name="pw" type="password" autocomplete="new-password"></label><label>Ripeti la password<input name="pw2" type="password" autocomplete="new-password"></label></div>
+   <div class="up" id="um-e" role="alert"></div>
+  </form>
+  <div class="mfoot">${id&&!pwOnly&&!self?`<button class="btn dan" data-a="del">${ic('i-trash')}Elimina</button>`:''}<span class="sp"></span><button class="btn" data-x>Annulla</button><button class="btn pri" data-a="save">${ic('i-check')}Salva</button></div>`,'sm');
+  const f=$('#um',m);
+  if(!pwOnly){f.ruolo.value=u.ruolo;f.attivo.value=u.attivo===false?'0':'1'}
+  $$('[data-x]',m).forEach(b=>b.onclick=()=>Modal.close());
+  const admins=()=>[...S.utenti.values()].filter(x=>x.ruolo==='admin'&&x.attivo!==false);
+  const save=async()=>{
+   const er=$('#um-e');er.textContent='';const o={...(S.utenti.get(u.id)||u)};
+   if(!pwOnly){const em=mail(f.email.value);
+    if(!f.nome.value.trim()||!okMail(em)){er.textContent='Inserisci nome e un indirizzo email valido.';return}
+    if([...S.utenti.values()].some(x=>x.id!==u.id&&x.email===em)){er.textContent='Esiste già un utente con questa email.';return}
+    o.nome=f.nome.value.trim();o.email=em;
+    if(!self){o.ruolo=f.ruolo.value;o.attivo=f.attivo.value==='1'}
+    if(u.ruolo==='admin'&&(o.ruolo!=='admin'||!o.attivo)&&admins().length<=1){er.textContent='Deve restare almeno un amministratore attivo.';return}}
+   const pw=f.pw.value;
+   if(pw||!id||pwOnly){if(pw.length<6||pw!==f.pw2.value){er.textContent='Le password non coincidono o sono troppo corte (minimo 6 caratteri).';return}o.password=pw}
+   try{await Store.save('utenti',o);Modal.close();toast(pwOnly?'Password aggiornata':'Utente salvato')}catch(x){}
+  };
+  f.onsubmit=e=>{e.preventDefault();save()};
+  $('.mfoot',m).onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;
+   if(b.dataset.a==='save')save();
+   if(b.dataset.a==='del'){if(u.ruolo==='admin'&&admins().length<=1){toast('Deve restare almeno un amministratore',true);return}
+    if(await ask2(`Eliminare l'utente ${u.nome}?`,'l\'utente '+u.nome)){Modal.close();await Store.remove('utenti',u.id).catch(()=>{});toast('Utente eliminato')}}
+  };
+ }
+};
+Store.init();
+}
+</script>
+</body>
+</html>
