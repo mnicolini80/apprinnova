@@ -1,6 +1,8 @@
 # Rinnova - protezione file di servizio
 Options -Indexes
 DirectoryIndex index.html
+AddType image/png .png
+AddType application/manifest+json .webmanifest
 <FilesMatch "^(config\.php|config\.esempio\.php|schema\.sql|LEGGIMI\.md)$">
   <IfModule mod_authz_core.c>
     Require all denied
