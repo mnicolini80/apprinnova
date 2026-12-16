@@ -68,8 +68,8 @@ main{padding:0 0 80px}
  .app{grid-template-columns:1fr}.side{display:none}
  .mtop{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--side);color:#fff;position:sticky;top:0;z-index:20}
  .mtop b{font:700 20px Outfit,sans-serif}.mtop .logo{width:34px;height:34px}.mtop a{margin-left:auto;color:#c3d3e2;padding:8px}
- .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;background:var(--side);z-index:20;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
- .bnav a{display:grid;justify-items:center;gap:2px;font-size:11.5px;color:#a9bccf;text-decoration:none;padding:6px 0;border-radius:10px;min-height:48px}
+ .bnav{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;bottom:0;left:0;right:0;background:var(--side);z-index:20;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .bnav a{display:grid;justify-items:center;gap:2px;font-size:10.5px;color:#a9bccf;text-decoration:none;padding:6px 0;border-radius:10px;min-height:48px}
  .bnav.nav a.on{color:var(--sky);background:none}
  .bnav a.plus span{background:var(--org);color:#fff;border-radius:14px;width:46px;height:34px;display:grid;place-items:center}
  main{padding-bottom:110px}
@@ -323,7 +323,7 @@ body.op .adm{display:none!important}
   <div class="who" id="who" hidden></div>
  </aside>
  <div>
-  <div class="mtop"><svg class="logo"><use href="#logo"/></svg><b>Rinnova</b><a href="#statistiche" aria-label="Statistiche" class="mst"><svg class="ic"><use href="#i-chart"/></svg></a><a href="#impostazioni" aria-label="Impostazioni" style="margin-left:0"><svg class="ic"><use href="#i-gear"/></svg></a></div>
+  <div class="mtop"><svg class="logo"><use href="#logo"/></svg><b>Rinnova</b><a href="#impostazioni" aria-label="Impostazioni"><svg class="ic"><use href="#i-gear"/></svg></a></div>
   <main id="view"><div class="load"><span class="spin"></span>Apertura dell'archivio…</div></main>
  </div>
 </div>
@@ -333,6 +333,7 @@ body.op .adm{display:none!important}
  <a href="#nuovo" data-r="nuovo" class="plus"><span><svg class="ic"><use href="#i-plus"/></svg></span>Ingresso</a>
  <a href="#lavanderie" data-r="lavanderie"><svg class="ic"><use href="#i-wash"/></svg>Lavanderie</a>
  <a href="#listini" data-r="listini"><svg class="ic"><use href="#i-tag"/></svg>Listini</a>
+ <a href="#statistiche" data-r="statistiche"><svg class="ic"><use href="#i-chart"/></svg>Statistiche</a>
 </nav>
 
 <div class="ov" id="ov" hidden></div>
@@ -900,7 +901,7 @@ const LavModal={
 };
 
 /* Listini */
-V.listini={sel:null,draft:null,dirty:false,
+V.listini={sel:null,draft:null,dirty:false,editing:false,
  mount(el){
   el.innerHTML=`<div class="wrap"><div class="ph"><div><h1>Listini prezzi</h1><p>Un listino predefinito vale per tutte le lavanderie; quelli dedicati si abbinano dalla scheda della lavanderia.</p></div><button class="btn pri" id="ls-n">${ic('i-plus')}Nuovo listino</button></div>
   <div class="lsl"><div class="list" id="ls-l"></div><div id="ls-e"></div></div></div>`;
@@ -914,7 +915,7 @@ V.listini={sel:null,draft:null,dirty:false,
    m.onclick=e=>{if(e.target.closest('[data-x]')){Modal.close();return}const b=e.target.closest('[data-c]');if(!b)return;Modal.close();b.dataset.c==='copy'?this.copyFrom(def):this.create()};
   };
   $('#ls-l').onclick=async e=>{const b=e.target.closest('[data-ls]');if(!b)return;if(this.dirty&&!await ask('Ci sono modifiche non salvate. Le scarti?','Scarta',true))return;this.select(b.dataset.ls)};
-  this.dirty=false;this.draft=null;
+  this.dirty=false;this.draft=null;this.editing=false;
  },
  refresh(){
   const all=[...S.listini.values()].sort((a,b)=>(b.predefinito?1:0)-(a.predefinito?1:0)||a.nome.localeCompare(b.nome));
@@ -924,7 +925,7 @@ V.listini={sel:null,draft:null,dirty:false,
    return `<button class="lsi${l.id===this.sel?' on':''}" data-ls="${esc(l.id)}"><b>${esc(l.nome)}</b><span>${l.id===def?.id?'<span class="badge def">Predefinito</span> ':''}${(l.voci||[]).length} voci · ${n} ${n===1?'lavanderia':'lavanderie'}</span></button>`}).join('')||`<div class="empty">Nessun listino. Crea il listino predefinito per iniziare.</div>`;
   if(!this.dirty&&!this.draft?.nuovo)this.edit();
  },
- select(id){this.sel=id;this.dirty=false;this.draft=null;this.refresh()},
+ select(id){this.sel=id;this.dirty=false;this.draft=null;this.editing=false;this.refresh()},
  create(){
   const first=!S.listini.size;
   this.draft={id:uid(),nome:first?'Listino base':'Nuovo listino',predefinito:first,voci:[{id:uid(),categoria:'Calzature',nome:'Scarpe',prezzo:0}],note:'',creato_il:nowIso(),nuovo:true};
@@ -940,27 +941,32 @@ V.listini={sel:null,draft:null,dirty:false,
   const d=this.draft;const def=listinoDefault();
   if(!d._assign)d._assign=[...S.lavanderie.values()].filter(x=>x.listino_id===d.id).map(x=>x.id);const isDef=d.predefinito||(!d.nuovo&&d.id===def?.id);
   const users=[...S.lavanderie.values()].filter(x=>x.listino_id===d.id);
+  const ed=!!(d.nuovo||this.editing);
   box.innerHTML=`<div class="panel">
+   <div class="lock">${ed?`${ic('i-pen')}Modalità modifica: cambia voci e prezzi, poi premi Salva listino.`:`${ic('i-lock')}Listino bloccato: premi Modifica listino per cambiarlo.`}</div>
+   <fieldset id="le-fs" style="display:grid;gap:16px"${ed?'':' disabled'}>
    <div class="g2"><label>Nome del listino<input id="le-n" value="${esc(d.nome)}"></label>
    <label style="align-content:end"><span style="display:flex;gap:10px;align-items:center;min-height:46px;color:var(--ink)"><input type="checkbox" id="le-d" style="width:22px;min-height:22px" ${isDef?'checked disabled':''}> Listino predefinito</span></label></div>
    ${!isDef?`<div class="form" style="gap:8px"><b class="f">Lavanderie abbinate</b><div class="up">Tocca una lavanderia per abbinarle questo listino; l'abbinamento si applica quando salvi.</div><div class="chips" id="le-lv">${[...S.lavanderie.values()].sort((a,b)=>a.nome.localeCompare(b.nome)).map(lv=>{const oth=lv.listino_id&&lv.listino_id!==d.id&&S.listini.get(lv.listino_id);return `<button type="button" class="chip${d._assign.includes(lv.id)?' on':''}" data-lv="${esc(lv.id)}">${d._assign.includes(lv.id)?ic('i-check'):''}${esc(lv.nome)}${oth&&!d._assign.includes(lv.id)?` <small>ora: ${esc(oth.nome)}</small>`:''}</button>`}).join('')||'<span class="up">Nessuna lavanderia in archivio.</span>'}</div></div>`:'<div class="up">Si applica a tutte le lavanderie senza un listino dedicato.</div>'}
    <div class="vt"><div class="vr vh"><span>Categoria</span><span>Lavorazione</span><span>Prezzo €</span><span></span></div><div class="vt" id="le-v"></div></div>
-   <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="le-a">${ic('i-plus')}Aggiungi voce</button></div>
+   ${ed?`<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="le-a">${ic('i-plus')}Aggiungi voce</button></div>`:''}
    <label>Note<input id="le-no" value="${esc(d.note||'')}" placeholder="es. prezzi IVA esclusa"></label>
-   <div style="display:flex;gap:10px;flex-wrap:wrap;border-top:1.5px solid var(--line);padding-top:16px">${d.nuovo?'':`<button class="btn dan adm" id="le-x">${ic('i-trash')}Elimina</button><button class="btn" id="le-c">${ic('i-copy')}Duplica come dedicato</button>`}<span style="flex:1"></span>${this.dirty?`<button class="btn" id="le-u">Annulla modifiche</button>`:''}<button class="btn pri" id="le-s">${ic('i-check')}Salva listino</button></div>
+   </fieldset>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;border-top:1.5px solid var(--line);padding-top:16px">${d.nuovo?'':`<button class="btn dan adm" id="le-x">${ic('i-trash')}Elimina</button><button class="btn" id="le-c">${ic('i-copy')}Duplica come dedicato</button>`}<span style="flex:1"></span>${ed?`<button class="btn" id="le-u">Annulla</button><button class="btn pri" id="le-s">${ic('i-check')}Salva listino</button>`:`<button class="btn pri" id="le-m">${ic('i-pen')}Modifica listino</button>`}</div>
   </div>`;
   const cats=[...new Set(['Calzature','Borse, trolley e zaini','Bimbo','Altro',...[...S.listini.values()].flatMap(x=>(x.voci||[]).map(v=>v.categoria||'Generale'))])];
   const drawV=()=>{$('#le-v').innerHTML=d.voci.map((v,i)=>`<div class="vr"><select class="vc" data-i="${i}" data-k="categoria" aria-label="Categoria">${[...new Set([...cats,v.categoria||'Generale'])].map(c=>`<option${c===(v.categoria||'Generale')?' selected':''}>${esc(c)}</option>`).join('')}</select><input data-i="${i}" data-k="nome" value="${esc(v.nome)}" aria-label="Lavorazione"><input data-i="${i}" data-k="prezzo" inputmode="decimal" value="${esc(String(v.prezzo??'').replace('.',','))}" aria-label="Prezzo"><button class="iconbtn" data-rm="${i}" aria-label="Rimuovi voce">${ic('i-trash')}</button></div>`).join('')||'<div class="up">Nessuna voce.</div>'};
   drawV();
   const dirty=()=>{if(!this.dirty){this.dirty=true;const s=$('#le-s');if(s&&!$('#le-u'))s.insertAdjacentHTML('beforebegin',`<button class="btn" id="le-u">Annulla modifiche</button>`);bindU()}};
-  const bindU=()=>{const u=$('#le-u');if(u)u.onclick=()=>{if(d.nuovo){this.draft=null;this.sel=null}this.dirty=false;this.draft=null;this.refresh()}};bindU();
+  const bindU=()=>{const u=$('#le-u');if(u)u.onclick=()=>{if(d.nuovo){this.draft=null;this.sel=null}this.dirty=false;this.draft=null;this.editing=false;this.refresh()}};bindU();
   $('#le-v').oninput=$('#le-v').onchange=e=>{const t=e.target;if(t.dataset.k){d.voci[+t.dataset.i][t.dataset.k]=t.dataset.k==='prezzo'?num(t.value):t.value;dirty()}};
   $('#le-v').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){d.voci.splice(+b.dataset.rm,1);drawV();dirty()}};
-  $('#le-a').onclick=()=>{const last=d.voci[d.voci.length-1];d.voci.push({id:uid(),categoria:last?.categoria||'Generale',nome:'',prezzo:0});drawV();dirty();const ins=$$('#le-v input[data-k="nome"]');ins[ins.length-1]?.focus()};
+  if($('#le-a'))$('#le-a').onclick=()=>{const last=d.voci[d.voci.length-1];d.voci.push({id:uid(),categoria:last?.categoria||'Generale',nome:'',prezzo:0});drawV();dirty();const ins=$$('#le-v input[data-k="nome"]');ins[ins.length-1]?.focus()};
   $('#le-n').oninput=e=>{d.nome=e.target.value;dirty()};
   $('#le-no').oninput=e=>{d.note=e.target.value;dirty()};
   const cb=$('#le-d');if(!cb.disabled)cb.onchange=e=>{d.predefinito=e.target.checked;dirty()};
-  $('#le-s').onclick=()=>this.save();
+  if($('#le-s'))$('#le-s').onclick=()=>this.save();
+  if($('#le-m'))$('#le-m').onclick=()=>{this.editing=true;this.edit(true);setTimeout(()=>$('#le-n')?.focus(),30)};
   const x=$('#le-x');if(x)x.onclick=()=>this.del();
   const c=$('#le-c');if(c)c.onclick=()=>this.copyFrom(d);
   const lvb=$('#le-lv');if(lvb)lvb.onclick=e=>{const b=e.target.closest('[data-lv]');if(!b)return;const i=d._assign.indexOf(b.dataset.lv);if(i>=0)d._assign.splice(i,1);else d._assign.push(b.dataset.lv);dirty();this.edit(true)};
@@ -978,7 +984,7 @@ V.listini={sel:null,draft:null,dirty:false,
    await Store.save('listini',o);
    if(o.predefinito){for(const lv of S.lavanderie.values())if(lv.listino_id===o.id)await Store.save('lavanderie',{...lv,listino_id:null})}
    else if(assign)for(const lv of [...S.lavanderie.values()]){const want=assign.includes(lv.id);if(want&&lv.listino_id!==o.id)await Store.save('lavanderie',{...lv,listino_id:o.id});else if(!want&&lv.listino_id===o.id)await Store.save('lavanderie',{...lv,listino_id:null})}
-   this.dirty=false;this.draft=null;this.sel=o.id;this.refresh();toast('Listino salvato');
+   this.dirty=false;this.draft=null;this.editing=false;this.sel=o.id;this.refresh();toast('Listino salvato');
   }catch(e){}
  },
  async del(){
