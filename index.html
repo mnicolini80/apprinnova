@@ -68,8 +68,8 @@ main{padding:0 0 80px}
  .app{grid-template-columns:1fr}.side{display:none}
  .mtop{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--side);color:#fff;position:sticky;top:0;z-index:20}
  .mtop b{font:700 20px Outfit,sans-serif}.mtop .logo{width:34px;height:34px}.mtop a{margin-left:auto;color:#c3d3e2;padding:8px}
- .bnav{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;bottom:0;left:0;right:0;background:var(--side);z-index:20;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
- .bnav a{display:grid;justify-items:center;gap:2px;font-size:10.5px;color:#a9bccf;text-decoration:none;padding:6px 0;border-radius:10px;min-height:48px}
+ .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;background:var(--side);z-index:20;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .bnav a{display:grid;justify-items:center;gap:2px;font-size:11.5px;color:#a9bccf;text-decoration:none;padding:6px 0;border-radius:10px;min-height:48px}
  .bnav.nav a.on{color:var(--sky);background:none}
  .bnav a.plus span{background:var(--org);color:#fff;border-radius:14px;width:46px;height:34px;display:grid;place-items:center}
  main{padding-bottom:110px}
@@ -332,7 +332,6 @@ body.op .adm{display:none!important}
  <a href="#pezzi" data-r="pezzi"><svg class="ic"><use href="#i-search"/></svg>Pezzi</a>
  <a href="#nuovo" data-r="nuovo" class="plus"><span><svg class="ic"><use href="#i-plus"/></svg></span>Ingresso</a>
  <a href="#lavanderie" data-r="lavanderie"><svg class="ic"><use href="#i-wash"/></svg>Lavanderie</a>
- <a href="#listini" data-r="listini"><svg class="ic"><use href="#i-tag"/></svg>Listini</a>
  <a href="#statistiche" data-r="statistiche"><svg class="ic"><use href="#i-chart"/></svg>Statistiche</a>
 </nav>
 
@@ -1163,7 +1162,8 @@ const Auth={me:null,shown:null,kind:'login',err:'',
 };
 V.impostazioni={
  mount(el){
-  el.innerHTML=`<div class="wrap"><div class="ph"><div><h1>Impostazioni</h1><p>Il tuo account e gli utenti che possono accedere all'app.</p></div></div>
+  el.innerHTML=`<div class="wrap"><div class="ph"><div><h1>Impostazioni</h1><p>Il tuo account, i listini e gli utenti che possono accedere all'app.</p></div></div>
+  <a class="lsi" href="#listini" style="margin-bottom:22px;text-decoration:none;grid-template-columns:auto 1fr auto;align-items:center;gap:14px"><svg class="ic" style="width:26px;height:26px;color:var(--sky)"><use href="#i-tag"/></svg><span style="display:grid;gap:2px"><b style="color:var(--ink)">Listini prezzi</b><span>${S.listini.size} ${S.listini.size===1?'listino':'listini'} · voci e prezzi, listini dedicati alle lavanderie</span></span><span style="font-size:22px;color:var(--mut)">›</span></a>
   <div class="dg"><div class="panel"><h3>${ic('i-user')}Il mio account</h3><div id="im-me"></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="im-pw">Cambia la mia password</button><button class="btn" id="im-lo">${ic('i-out')}Esci</button></div></div>
   <div class="panel adm"><h3>Ruoli</h3><p class="up" style="margin:0"><b>Amministratore</b>: tutto, compresi utenti, eliminazioni, backup e chiusura anno.<br><b>Operatore</b>: ingressi, schede, foto, consegne, lavanderie e listini, ma senza eliminare nulla e senza accesso a Dati e backup.</p></div></div>
   <div class="panel adm" style="margin-top:22px"><h3>Colori dei biglietti</h3><p class="up" style="margin:0">I colori dei biglietti che le lavanderie attaccano ai pezzi: compaiono nell'ingresso accanto all'ID LAV.</p><div class="vt" id="im-c"></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="im-ca">${ic('i-plus')}Aggiungi colore</button><span style="flex:1"></span><button class="btn pri" id="im-cs">${ic('i-check')}Salva colori</button></div></div>
