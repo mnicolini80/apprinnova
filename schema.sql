@@ -111,7 +111,7 @@ CREATE TABLE IF NOT EXISTS eliminati (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 INSERT IGNORE INTO impostazioni (chiave, valore, aggiornato_il) VALUES
-('colori_biglietto', '[{"nome":"Bianco","hex":"#ffffff"},{"nome":"Verde","hex":"#2e9e4f"},{"nome":"Giallo","hex":"#f5c518"},{"nome":"Arancio","hex":"#ff8a1f"},{"nome":"Rosso","hex":"#e0473a"},{"nome":"Blu","hex":"#2f6fdb"},{"nome":"Marrone","hex":"#8b5a2b"}]', NOW(3));
+('colori_biglietto', '[{"nome":"Bianco","hex":"#ffffff"},{"nome":"Verde","hex":"#2e9e4f"},{"nome":"Giallo","hex":"#f5c518"},{"nome":"Arancio","hex":"#ff8a1f"},{"nome":"Rosa","hex":"#f48fb1"},{"nome":"Blu","hex":"#2f6fdb"},{"nome":"Marrone","hex":"#8b5a2b"}]', NOW(3));
 
 -- Listino base (dal listino cartaceo)
 INSERT IGNORE INTO listini (id, nome, predefinito, note, creato_il, aggiornato_il) VALUES

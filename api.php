@@ -134,6 +134,19 @@ function foto_elimina(array $ids): void {
 }
 
 /* ---------------- codici pezzi ---------------- */
+// Una sola volta: il biglietto "Rosso" diventa "Rosa" (impostazioni e pezzi già registrati)
+function migra_rosa(): void {
+  if (imp_get('_migr_rosa')) return;
+  $cs = imp_get('colori_biglietto');
+  if (is_array($cs)) {
+    $cambiato = false;
+    foreach ($cs as &$c) if (strcasecmp((string)($c['nome'] ?? ''), 'Rosso') === 0) { $c = ['nome' => 'Rosa', 'hex' => '#f48fb1']; $cambiato = true; }
+    unset($c);
+    if ($cambiato) imp_set('colori_biglietto', $cs);
+  }
+  q("UPDATE pezzi SET colore_biglietto='Rosa', aggiornato_il=? WHERE colore_biglietto='Rosso'", [now()]);
+  imp_set('_migr_rosa', 1);
+}
 function anno_attivo(): int { return max((int)gmdate('Y'), (int)(imp_get('anno_attivo') ?? 0)); }
 function nuovo_codice(): string {
   // chiamare dentro una transazione
@@ -281,6 +294,7 @@ try {
 
     case 'sync':
       $me = serve_login();
+      migra_rosa();
       $since = preg_match('/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}(\.\d+)?Z?$/', (string)($_GET['since'] ?? '')) ? str_replace(['T', 'Z'], [' ', ''], $_GET['since']) : null;
       $t = now();
       $res = ['now' => $t, 'utente' => o_utente($me), 'contatori' => contatori(), 'impostazioni' => impostazioni_pubbliche(), 'eliminati' => []];
