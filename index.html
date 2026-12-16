@@ -79,6 +79,30 @@ main{padding:0 0 80px}
 .ph p{margin:6px 0 0;color:var(--mut)}
 .band{background:var(--sky);color:#10223a;padding:38px 0 34px}
 .band p{color:#17344f;margin:8px 0 0;font-size:17px}
+/* statistiche */
+.stc{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stc select{width:auto;min-height:44px}
+.mchart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:230px;padding-top:26px;border-bottom:1.5px solid var(--line);position:relative;
+ background:repeating-linear-gradient(to top,transparent 0,transparent 56px,var(--line) 56px,var(--line) 57px)}
+.mbar{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:inherit}
+.mbar i{display:block;width:min(70%,34px);background:var(--sky);border-radius:4px 4px 0 0;min-height:0}
+.mbar.on i{background:var(--org)}
+.mbar:hover i,.mbar:focus-visible i{filter:brightness(.92)}
+.mbar .tip{position:absolute;bottom:calc(100% - 22px);left:50%;transform:translateX(-50%);background:var(--side);color:#fff;font-size:13px;line-height:1.35;padding:6px 9px;border-radius:9px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s;z-index:3}
+.mbar:hover .tip,.mbar:focus-visible .tip{opacity:1}
+.mbar:first-child .tip{left:0;transform:none}.mbar:last-child .tip{left:auto;right:0;transform:none}
+.mlab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;text-align:center;font-size:12.5px;color:var(--mut);margin-top:6px}
+.mlab b{display:block;color:var(--ink);font-weight:600;font-size:13px}
+.mlab .on b{color:var(--org)}
+.rank{display:grid;gap:8px}
+.rk{display:grid;grid-template-columns:34px minmax(0,1.1fr) minmax(0,2fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;background:var(--card)}
+.rk .pos{font:700 18px Outfit,sans-serif;color:var(--mut);text-align:center}
+.rk:first-child .pos{color:var(--org)}
+.rk .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk .tr{height:14px;background:var(--soft);border-radius:4px;overflow:hidden}
+.rk .tr i{display:block;height:100%;background:var(--sky);border-radius:0 4px 4px 0}
+.rk .vv{text-align:right;white-space:nowrap}.rk .vv b{font-family:Outfit,sans-serif;font-size:17px}.rk .vv small{display:block;color:var(--mut);font-size:13px}
+@media(max-width:620px){.rk{grid-template-columns:28px minmax(0,1fr) auto}.rk .tr{grid-column:2/-1;grid-row:2}.mchart{height:180px}.mlab span small{display:none}.mlab b{font-size:0}.mlab b::after{content:attr(data-s);font-size:12.5px}}
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
 .fig{background:rgb(255 255 255/.55);border-radius:var(--r);padding:16px 18px}
 .fig b{display:block;font:700 clamp(28px,3.4vw,40px)/1 Outfit,sans-serif}
@@ -268,6 +292,7 @@ body.op .adm{display:none!important}
  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
  <symbol id="i-out" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></symbol>
  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></symbol>
+ <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></symbol>
  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></symbol>
  <symbol id="t-Scarpe" viewBox="0 0 24 24"><path d="M2.5 15.5c0-1.4 1-2.4 2.4-2.4H8.6l3-4.6 2.2 1.6c1 .7 2.1 1.4 3.3 1.9l3 1.4c1 .5 1.5 1.3 1.5 2.3v1.3H2.5zM2.5 19h19"/></symbol>
  <symbol id="t-Stivali" viewBox="0 0 24 24"><path d="M8 3h6v10l5 2.2c1.2.5 2 1.5 2 2.8V20H5V3.5M5 20h16"/></symbol>
@@ -290,6 +315,7 @@ body.op .adm{display:none!important}
    <a href="#pezzi" data-r="pezzi"><svg class="ic"><use href="#i-search"/></svg>Pezzi e ricerca<span class="cnt" id="c-casa"></span></a>
    <a href="#lavanderie" data-r="lavanderie"><svg class="ic"><use href="#i-wash"/></svg>Lavanderie<span class="cnt" id="c-lav"></span></a>
    <a href="#listini" data-r="listini"><svg class="ic"><use href="#i-tag"/></svg>Listini prezzi</a>
+   <a href="#statistiche" data-r="statistiche"><svg class="ic"><use href="#i-chart"/></svg>Statistiche</a>
    <a href="#dati" data-r="dati" class="adm"><svg class="ic"><use href="#i-db"/></svg>Dati e backup</a>
    <a href="#impostazioni" data-r="impostazioni"><svg class="ic"><use href="#i-gear"/></svg>Impostazioni</a>
   </nav>
@@ -297,7 +323,7 @@ body.op .adm{display:none!important}
   <div class="who" id="who" hidden></div>
  </aside>
  <div>
-  <div class="mtop"><svg class="logo"><use href="#logo"/></svg><b>Rinnova</b><a href="#impostazioni" aria-label="Impostazioni"><svg class="ic"><use href="#i-gear"/></svg></a></div>
+  <div class="mtop"><svg class="logo"><use href="#logo"/></svg><b>Rinnova</b><a href="#statistiche" aria-label="Statistiche" class="mst"><svg class="ic"><use href="#i-chart"/></svg></a><a href="#impostazioni" aria-label="Impostazioni" style="margin-left:0"><svg class="ic"><use href="#i-gear"/></svg></a></div>
   <main id="view"><div class="load"><span class="spin"></span>Apertura dell'archivio…</div></main>
  </div>
 </div>
@@ -506,6 +532,58 @@ addEventListener('hashchange',()=>route());
 let rq=0;
 function schedule(){if(rq||S.mode==='loading')return;rq=requestAnimationFrame(()=>{rq=0;if(!Auth.gate()){cur=null;return}if(!cur){route(true);return}V[cur].refresh&&V[cur].refresh();Detail.refresh();badges()})}
 function badges(){const n=[...S.pezzi.values()].filter(inCasa).length;$('#c-casa').textContent=n||'';$('#c-lav').textContent=S.lavanderie.size||''}
+
+/* Statistiche */
+const MESI=['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
+V.statistiche={anno:null,mese:null,base:'ingresso',per:'anno',
+ dataDi(p){return String((this.base==='consegna'?(p.stato==='consegnato'?p.data_consegna:null):p.data_ingresso)||'')},
+ mount(el){
+  const t=today();if(!this.anno){this.anno=+t.slice(0,4);this.mese=+t.slice(5,7)}
+  el.innerHTML=`<div class="wrap"><div class="ph"><div><h1>Statistiche</h1><p>Incassi e pezzi per anno, mese e lavanderia.</p></div>
+   <div class="stc"><select id="st-a" aria-label="Anno"></select><select id="st-m" aria-label="Mese">${MESI.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('')}</select>
+   <div class="seg" id="st-b" role="group" aria-label="Conta i pezzi per"><button data-b="ingresso">Per data di ingresso</button><button data-b="consegna">Per data di consegna</button></div></div></div>
+   <div class="figs" id="st-f" style="margin:0 0 22px"></div>
+   <div class="panel"><h3 id="st-ct"></h3><div><div class="mchart" id="st-c"></div><div class="mlab" id="st-l"></div></div><div class="up" id="st-cn"></div></div>
+   <div class="panel" style="margin-top:22px"><div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center"><h3 id="st-rt"></h3>
+    <div class="seg" id="st-p" role="group" aria-label="Periodo classifica"><button data-p="anno">Anno</button><button data-p="mese">Mese</button></div></div>
+    <div class="rank" id="st-r"></div></div>
+   <div style="height:30px"></div></div>`;
+  $('#st-a').onchange=e=>{this.anno=+e.target.value;this.refresh()};
+  $('#st-m').onchange=e=>{this.mese=+e.target.value;this.refresh()};
+  $('#st-b').onclick=e=>{const b=e.target.closest('[data-b]');if(b){this.base=b.dataset.b;this.refresh()}};
+  $('#st-p').onclick=e=>{const b=e.target.closest('[data-p]');if(b){this.per=b.dataset.p;this.refresh()}};
+  $('#st-c').onclick=e=>{const b=e.target.closest('[data-mm]');if(b){this.mese=+b.dataset.mm;this.refresh()}};
+ },
+ refresh(){
+  if(!$('#st-a'))return;
+  const P=[...S.pezzi.values()],A=String(this.anno),MM=A+'-'+pad(this.mese);
+  const anni=[...new Set([+today().slice(0,4),this.anno,...P.map(p=>+String(p.data_ingresso||'').slice(0,4)).filter(Boolean)])].sort((a,b)=>b-a);
+  $('#st-a').innerHTML=anni.map(y=>`<option value="${y}"${y===this.anno?' selected':''}>${y}</option>`).join('');
+  $('#st-m').value=String(this.mese);
+  $$('#st-b [data-b]').forEach(b=>b.classList.toggle('on',b.dataset.b===this.base));
+  $$('#st-p [data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===this.per));
+  const inA=P.filter(p=>this.dataDi(p).startsWith(A)),inM=inA.filter(p=>this.dataDi(p).startsWith(MM));
+  const sum=a=>a.reduce((t,p)=>t+(+p.totale||0),0);
+  const nm=MESI[this.mese-1];
+  $('#st-f').innerHTML=[[eur(sum(inA)),'Incasso '+A],[eur(sum(inM)),'Incasso '+nm.toLowerCase()+' '+A],[inA.length,'Pezzi '+A],[inM.length,'Pezzi '+nm.toLowerCase()+' '+A]]
+   .map(([v,l],i)=>`<div class="fig" style="background:${i%2?'var(--org2)':'var(--sky2)'}"><b>${esc(v)}</b><span style="color:var(--mut)">${esc(l)}</span></div>`).join('');
+  // grafico mese per mese
+  const mesi=MESI.map((m,i)=>{const k=A+'-'+pad(i+1);const ps=inA.filter(p=>this.dataDi(p).startsWith(k));return{i:i+1,m,tot:sum(ps),n:ps.length}});
+  const max=Math.max(1,...mesi.map(x=>x.tot));
+  $('#st-ct').textContent='Incasso mese per mese · '+A;
+  $('#st-c').innerHTML=mesi.map(x=>`<button class="mbar${x.i===this.mese?' on':''}" data-mm="${x.i}" aria-label="${x.m}: ${eur(x.tot)}, ${x.n} pezzi"><span class="tip"><b>${x.m}</b><br>${eur(x.tot)} · ${x.n} ${x.n===1?'pezzo':'pezzi'}</span><i style="height:${x.tot?Math.max(2,x.tot/max*100):0}%"></i></button>`).join('');
+  $('#st-l').innerHTML=mesi.map(x=>`<span class="${x.i===this.mese?'on':''}"><b data-s="${x.m[0]}">${x.m.slice(0,3)}</b><small>${x.n} pz</small></span>`).join('');
+  const best=mesi.reduce((a,b)=>b.tot>a.tot?b:a,mesi[0]);
+  $('#st-cn').textContent=inA.length?`Mese migliore: ${best.m} con ${eur(best.tot)}. Tocca una barra per vedere quel mese.${this.base==='consegna'?' Contano solo i pezzi già riconsegnati.':''}`:`Nessun pezzo nel ${A}${this.base==='consegna'?' riconsegnato':''}.`;
+  // classifica lavanderie
+  const src=this.per==='mese'?inM:inA;const g={};
+  for(const p of src){const k=p.lavanderia_id||'?';(g[k]=g[k]||{id:k,tot:0,n:0});g[k].tot+=(+p.totale||0);g[k].n++}
+  const rows=Object.values(g).sort((a,b)=>b.tot-a.tot||b.n-a.n);const mx=Math.max(1,...rows.map(r=>r.tot));
+  $('#st-rt').textContent='Classifica lavanderie · '+(this.per==='mese'?nm+' '+A:A);
+  $('#st-r').innerHTML=rows.length?rows.map((r,i)=>`<div class="rk" title="${esc(lavName(r.id))}: ${eur(r.tot)}, ${r.n} pezzi"><span class="pos">${i+1}</span><span class="nm">${esc(lavName(r.id))}</span><span class="tr"><i style="width:${r.tot?Math.max(1.5,r.tot/mx*100):0}%"></i></span><span class="vv"><b>${eur(r.tot)}</b><small>${r.n} ${r.n===1?'pezzo':'pezzi'}</small></span></div>`).join('')
+   :`<div class="empty">Nessun pezzo in questo periodo.</div>`;
+ }
+};
 
 /* Panoramica */
 V.home={
